@@ -1,0 +1,3541 @@
+% Compile with pdflatex main.tex twice, or once more after changing labels.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,headheight=14pt,headsep=12pt,footskip=30pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{xcolor}
+\definecolor{navy}{RGB}{17,63,98}
+\definecolor{teal}{RGB}{0,102,99}
+\definecolor{rust}{RGB}{145,63,20}
+\usepackage[unicode,bookmarksnumbered=true,colorlinks=true,linkcolor=navy,
+  citecolor=teal,urlcolor=navy]{hyperref}
+\hypersetup{
+  pdftitle={Repeated changes in speed selection and front reversal in a diffusive SIS model with vaccination},
+  pdfauthor={Junyou Zhao},
+  pdfsubject={Traveling fronts in cooperative reaction-diffusion systems},
+  pdfkeywords={SIS model, vaccination, traveling fronts, linear determinacy, bistability}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\LL}{\mathsf L}
+\newcommand{\PP}{\mathsf P}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\lin}{c_{\rm lin}}
+\newcommand{\pM}{p_M}
+\newcommand{\pN}{p_N}
+\newcommand{\psc}{p_{\rm sc}}
+\newcommand{\pcu}{p_{\rm cub}}
+\newcommand{\TM}{\Theta_M}
+\newcommand{\dc}{\delta_{\rm c}}
+\newcommand{\dx}{\delta_\times}
+\newcommand{\dn}{d_*}
+\newcommand{\dr}{\mathfrak d}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\op}[1]{\mathcal B[#1]}
+\newcommand{\norm}[1]{\lVert #1\rVert_\infty}
+\newcommand{\fM}{f_M}
+\newcommand{\lam}{\lambda}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\PaperAuthor}{Junyou Zhao}
+\newcommand{\PaperAddress}{School of Mathematical Sciences, Nankai University, Tianjin, China}
+\setlength\emergencystretch{1.4em}
+\setlength\jot{4pt}
+\allowdisplaybreaks[2]
+\raggedbottom
+\clubpenalty=6000
+\widowpenalty=6000
+\title{\bfseries\Large Repeated changes in speed selection and front reversal\\[3pt]
+in a diffusive SIS model with vaccination}
+\author{\large\PaperAuthor\thanks{\PaperAddress.\newline
+  Email: \href{mailto:2613772@mail.nankai.edu.cn}{\nolinkurl{2613772@mail.nankai.edu.cn}}}}
+\date{}
+\begin{document}
+\maketitle
+
+% ---- abstract ----
+\begin{abstract}
+We study traveling fronts in a one-dimensional SIS model with imperfect
+vaccination and equal diffusivities. The minimum speed decreases
+strictly as the vaccination rate increases in the monostable regime.
+Yet on an explicit parameter set it agrees with the linear spreading
+speed, exceeds it, agrees again, and finally exceeds it. We locate the
+boundary at which the last two transitions merge and prove that the
+speed excess there vanishes to fourth order. We determine the full
+sets of speeds at both ends of the bistable interval. In its interior
+the unique speed is real analytic with negative derivative and crosses
+zero exactly once. A weighted area identity places this reversal
+strictly below two scalar equal-area predictions. Near the onset of
+bistability, the distances of the last transition, the reversal and
+the saddle-node from the rate of zero linear growth have limiting
+proportions $72:8:9$. We classify their local ordering after rescaling
+without the smallness assumption used to count transitions. Under that
+assumption we prove three changes of ordering across paths and compute
+their asymptotic locations. We also characterize when reversal always
+lies below the $8/9$ point of the bistable interval. The proofs use
+comparison, an analytic family of fronts with prescribed decay and a
+polynomial recurrence with explicit remainder bounds.
+\end{abstract}
+
+\noindent\small\textbf{Keywords.} Traveling fronts, linear determinacy,
+pushed fronts, vaccination, bistability, standing waves.\\
+\textbf{2020 Mathematics Subject Classification.} 35K57, 35C07, 92D30.
+\normalsize
+
+
+% ---- intro ----
+\section{Introduction}\label{sec:intro}
+
+As a vaccination rate increases, can a front slow down at every step
+and still change its speed selection mechanism several times?
+The two quantities in this question are different. The speed itself
+is an ordered quantity for the system below. Linear determinacy depends
+on the difference between that speed and a second decreasing function,
+the spreading speed of the linearization at the disease-free state.
+We give a parameter region in which equality is lost, recovered, and
+lost once more. We then follow the front into a bistable regime, where
+its speed changes sign.
+
+\subsection{Model and choice of front}
+We consider the susceptible, infected and vaccinated fractions
+$S,I,V$ on the real line. With equal diffusivities and unit reference
+population, we choose time and length units in which the transmission
+and diffusion coefficients are one. The equations are
+\begin{equation}\label{eq:siv}
+\begin{aligned}
+ S_t&=S_{xx}+\mu-SI-(\mu+p)S+\gamma I+\omega V,\\
+ I_t&=I_{xx}+[S+\sigma V-(\mu+\gamma)]I,\\
+ V_t&=V_{xx}+pS-(\mu+\omega+\sigma I)V .
+\end{aligned}
+\end{equation}
+Recovery returns an individual to the susceptible class. The positive
+parameters $\mu,\gamma,\omega,p$ represent demographic turnover,
+recovery, loss of vaccine protection and vaccination, respectively.
+The relative susceptibility of vaccinated individuals is
+$0<\sigma<1$. We vary $p$ while holding the other rates fixed, unless
+we explicitly compare different parameter paths.
+
+A front is a bounded, nonnegative classical solution depending on
+$\xi=x-ct$ that connects the equilibrium with the largest infected
+fraction at $-\infty$ to the disease-free equilibrium at $+\infty$.
+Positive $c$ means that the endemic state advances. We use
+\begin{equation}\label{eq:params}
+ q=1-\sigma,\qquad h=\mu+\gamma-\sigma,\qquad b=q-h,\qquad
+ a=\mu+\omega,\qquad A=a+p .
+\end{equation}
+We assume $0<h<q$ except in one parameter test in
+Section~\ref{sec:filters}. At the disease-free equilibrium
+$(a/A,0,p/A)$, the linear growth rate of $I$ is
+\begin{equation}\label{eq:lin}
+ r=b-\frac{qp}{A}=\frac{h(p_0-p)}{A},\qquad
+ p_0=\frac{ab}{h}.
+\end{equation}
+For $0<p<p_0$, write $c_*(p)$ for the minimum speed.
+We use $\LL$ for $c_*=\lin:=2\sqrt r$ and $\PP$ for $c_*>\lin$.
+In particular, $\LL$ includes a transition point even if the profile
+there has an exceptional tail. The symbol $\PP$ denotes a pushed front.
+
+\subsection{Background and scope}
+Multiple endemic equilibria for the vaccination kinetics were studied
+by Kribs-Zaleta and Velasco-Hern\'andez~\cite{KVH}. Equation~\eqref{eq:siv}
+is the equal-diffusion normalization of the constant-population SIV
+system in Ren and Hou~\cite[Eq.~(2)]{RH}, who studied traveling waves
+by geometric singular perturbation under a separation of diffusion
+scales. Wang and Xu~\cite{WangXu} used upper and lower solutions
+and a fixed point argument to obtain a traveling wave in a diffusive
+vaccination model. Equal diffusion in~\eqref{eq:siv} permits an
+exact reduction to two cooperative equations. We use the monostable spreading theorem of Li,
+Weinberger and Lewis~\cite[Theorem~4.2]{LWL} after this reduction.
+
+Wang, Wang and Lin~\cite{WWL} describe upper and lower solutions,
+including a fast-decaying lower solution, for speed selection in an
+epidemic model. The relation between minimal wave tails and linear
+determinacy is also studied by Wu, Xiao and Zhou~\cite{WXZ}.
+Avery, Holzer and Scheel~\cite{AHS} derive a quadratic speed correction
+at a generic pushed-to-pulled transition. For a spatial SIR model
+with prevalence-dependent transmission, Khain and Sukumar~\cite{KS}
+report continuous and discontinuous changes between pulled and pushed
+infection pulses. For the endemic-to-disease-free fronts considered
+here, the speed is continuous. In the present system a
+one-parameter variation of $p$ can be tangent to a transition curve.
+We prove both the nonzero derivative transverse to the curve and
+the quadratic contact along this path. Together they give a quartic
+law in the original parameter.
+
+For bistable epidemic systems, the direction of a traveling wave is
+a separate problem, as illustrated by Tsai and Weng~\cite{TW}.
+Ma, Xiao and Zhou~\cite{MXZ} study both linear-determinacy and
+zero-speed thresholds for a competition system. A useful reference
+value for comparison here comes from the scalar reaction
+$u(\alpha_0+\beta_0 u-\gamma_0 u^2)$, with $\beta_0,\gamma_0>0$.
+The magnitudes of $\alpha_0$ at the standing wave and the saddle-node
+are $2\beta_0^2/(9\gamma_0)$ and $\beta_0^2/(4\gamma_0)$, respectively
+\cite{HS}. Their ratio is $8/9$. The vaccination parameter in
+\eqref{eq:siv} changes several coefficients at once. Moreover, the
+second equation of the reduced system contributes a strictly positive
+term to an area integral. Both effects enter the comparison with $8/9$.
+
+Our main questions concern the number of transitions along a single
+vaccination path, the collapse of an interval of linear determinacy,
+and the distances between these transitions and front reversal.
+All conclusions refer to the dimensionless model~\eqref{eq:siv}.
+In particular, a fraction of an interval of rates is not a fraction
+of vaccinated individuals.
+
+
+% ---- statements ----
+\section{Main results}\label{sec:main}
+For fixed $\sigma,h$ we compare vaccination paths by varying $a$.
+It is useful to introduce four dimensionless parameters.
+\begin{equation}\label{eq:coords}
+ \delta=\frac{\sigma b-a-\sigma p_0}{h},\qquad
+ R=\frac{\sigma b}{h},\qquad
+ \rho=\frac{(1+\sigma)h}{\sigma q},\qquad
+ J_0=\frac{(1+\sigma)(\sigma+h)}{\sigma R}.
+\end{equation}
+Indeed,
+\begin{equation}\label{eq:invert}
+ A_0=a+p_0=q-\frac{h(1+\delta)}{\sigma+h},\qquad
+ a=h-\frac{h^2(1+\delta)}{q(\sigma+h)} .
+\end{equation}
+Thus $a>0$ is equivalent to $\delta<R$. Each admissible pair $h,a$
+can be realized by taking $0<\mu<\min\{a,\sigma+h\}$ and recovering
+$\gamma,\omega$ from~\eqref{eq:params}. Positive $\delta$ corresponds
+to backward bifurcation. We write
+\begin{equation}\label{eq:fold}
+ T=\sqrt{1+\delta}-1,\qquad \pN=p_0+\frac h\sigma T^2
+ \qquad(\delta>0).
+\end{equation}
+There are two positive endemic equilibria for $p_0<p<\pN$.
+They coalesce at $\pN$.
+
+\begin{theorem}[Selection along a vaccination path]\label{th:selection}
+For $0<p<p_0$ the front speeds form the interval $[c_*(p),\infty)$.
+The function $c_*(p)$ is continuous and strictly decreasing, with
+$c_*(p_1)-c_*(p_2)\ge\zeta(p_2-p_1)$ for $0<p_1<p_2<p_0$ and
+some $\zeta>0$ depending on the path. Suppose in addition that
+\begin{equation}\label{eq:small}
+ 0<h\le\frac{\sigma q}{\max\{16,10+30\sigma\}},
+ \qquad -\frac1{20}\le\delta<R.
+\end{equation}
+There is a unique boundary $\dc=\dc(\sigma,h)$ with
+\begin{equation}\label{eq:dcbounds}
+ \frac18+0.10\rho<\dc<\frac{1}{8(1-1.58\rho)},\qquad
+ \dc=\frac18+\frac{21}{160}\rho+O(\rho^2)
+\end{equation}
+as $\rho\downarrow0$, uniformly in $\sigma$. The table gives the
+regimes in order of increasing $p$.
+\begin{center}
+\normalfont\begin{tabular}{@{}lll@{}}
+\toprule
+Parameter range & Successive regimes & Changes of regime\\
+\midrule
+$-1/20\le\delta\le0$ & $\LL\to\PP\to\LL$ & two\\
+$0<\delta<\dc$ & $\LL\to\PP\to\LL\to\PP$ & three\\
+$\delta=\dc$ & $\LL\to\PP$ with an isolated return to $\LL$ & one\\
+$\dc<\delta<R$ & $\LL\to\PP$ & one\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each transition point belongs to $\LL$. At the isolated equality
+$p=p_{\rm c}$ there is a constant $K_{\rm c}>0$ such that, from both sides,
+\begin{equation}\label{eq:quartic}
+ c_*(p)-2\sqrt{r(p)}\sim K_{\rm c}(p-p_{\rm c})^4 .
+\end{equation}
+For fixed $\sigma,h$ the length of the second $\LL$ interval vanishes
+as a positive multiple of $\sqrt{\dc-\delta}$ when $\delta\uparrow\dc$.
+\end{theorem}
+
+The first two rows show that a decrease in physical speed does not
+determine the number of changes of selection. For example,
+$\sigma=1/4$, $h=0.01$ and $a=0.00944$ give $\delta=0.092$.
+The three transitions on this path occur near $0.06075$, $0.68421$
+and $0.69745$ (Section~\ref{sec:examples}).
+
+\newpage
+\begin{theorem}[Reversal and spacing]\label{th:spacing}
+For all $0<h<q$ and $0<\delta<R$, the front in $p_0<p<\pN$ is unique
+up to translation. Its speed $c_{\rm b}(p)$ is real analytic with
+$c_{\rm b}'(p)\le-\zeta<0$ for a path-dependent $\zeta$ and vanishes
+at a unique $\pM$. Moreover,
+\begin{equation}\label{eq:join}
+ \lim_{p\uparrow p_0}c_*(p)
+ =\lim_{p\downarrow p_0}c_{\rm b}(p)>0 .
+\end{equation}
+At $p_0$ the admissible speeds are $[c_0,\infty)$ with $c_0$
+given by~\eqref{eq:join}. At $\pN$ they are $(-\infty,c_N]$
+with $c_N=\lim_{p\uparrow\pN}c_{\rm b}(p)<0$.
+For every such path there exists a last $p_b<p_0$ of type $\LL$.
+Write $\TM=(\pM-p_0)/(\pN-p_0)$. For $R\ge15$ we have $\TM>8/9$.
+Under~\eqref{eq:small} with $0<\delta\le1/6$, we have
+\begin{equation}\label{eq:chain}
+ p_0-p_b>\frac{2h\delta^2}{\sigma}>9(\pM-p_0)>8(\pN-p_0)>0 .
+\end{equation}
+All pairwise ratios of these four positive quantities tend to one
+uniformly as $\delta\downarrow0$. In particular the constants $9$ in
+$(p_0-p_b)/(\pM-p_0)>9$ and $8/9$ in $\TM>8/9$ are sharp.
+\end{theorem}
+
+In the three-transition case, $p_b$ is the third transition. The
+strict decrease of speed persists through $p_0$, although the linear
+prediction tends to zero there. Figure~\ref{fig:sequence} records the
+order of the rates. The existence of three transitions in
+\eqref{eq:small} leaves open the maximum number for unrestricted
+parameters.
+
+
+% ---- sequence ----
+\begin{figure}[!ht]
+\centering
+\setlength{\unitlength}{1pt}
+\begin{picture}(400,66)(0,12)%
+\small%
+\put(8,66){\makebox(226,10){monostable}}%
+\put(234,66){\makebox(143,10){bistable}}%
+\put(8,59){\line(1,0){223}}%
+\put(237,59){\line(1,0){140}}%
+\put(8,34){\vector(1,0){382}}%
+\put(397,34){\makebox(0,0){$p$}}%
+\linethickness{2pt}%
+{\color{teal}\put(8,34){\line(1,0){46}}\put(114,34){\line(1,0){61}}}%
+{\color{rust}\put(54,34){\line(1,0){60}}\put(175,34){\line(1,0){59}}}%
+\linethickness{0.55pt}%
+\put(8,30){\line(0,1){8}}%
+\put(54,30){\line(0,1){8}}\put(114,30){\line(0,1){8}}%
+\put(175,30){\line(0,1){8}}\put(234,30){\line(0,1){8}}%
+\put(327,30){\line(0,1){8}}\put(377,30){\line(0,1){8}}%
+\put(31,47){\makebox(0,0){$\LL$}}%
+\put(84,47){\makebox(0,0){$\PP$}}%
+\put(144,47){\makebox(0,0){$\LL$}}%
+\put(204,47){\makebox(0,0){$\PP$}}%
+\put(280,47){\makebox(0,0){$c_{\rm b}>0$}}%
+\put(352,47){\makebox(0,0){$c_{\rm b}<0$}}%
+\put(8,19){\makebox(0,0){$0$}}%
+\put(54,19){\makebox(0,0){$p_1$}}%
+\put(114,19){\makebox(0,0){$p_2$}}%
+\put(175,19){\makebox(0,0){$p_b$}}%
+\put(234,19){\makebox(0,0){$p_0$}}%
+\put(327,19){\makebox(0,0){$\pM$}}%
+\put(377,19){\makebox(0,0){$\pN$}}%
+\end{picture}%
+\caption{Order of the rates when $0<\delta<\dc$ under~\eqref{eq:small}.
+Here $p_1,p_2$ denote the first two transitions. Distances are schematic.
+The strict inequalities in~\eqref{eq:chain} compare the last monostable
+interval with the two distances measured from $p_0$ on its right.}
+\label{fig:sequence}
+\end{figure}
+
+
+
+\begin{theorem}[Comparison with the cubic ratio]\label{th:ratio}
+Fix $0<\sigma<1$ and $0<h<q$. For every $0<\delta<R$ the scalar
+equal-area rates $\psc$ and $\pcu$ defined in
+Section~\ref{sec:area} satisfy
+\begin{equation}\label{eq:order}
+ p_0<\pM<\psc<\pcu<\pN .
+\end{equation}
+As $\delta\downarrow0$,
+\begin{equation}\label{eq:side}
+ \TM=\frac89+\frac{20-8J_0}{405}\delta+O(\delta^2).
+\end{equation}
+In fact,
+\begin{equation}\label{eq:iff}
+ \TM<\frac89\quad\text{for every }0<\delta<R
+ \qquad\Longleftrightarrow\qquad J_0\ge\frac52 .
+\end{equation}
+If $49/20\le J_0<5/2$, there is precisely one
+$\dx\in(0,R)$ at which $\TM=8/9$. We have $\dx<0.046529$,
+and on either side
+\begin{equation}\label{eq:gap}
+ \operatorname{sgn}(\TM-8/9)=\operatorname{sgn}(\dx-\delta),\qquad
+ \left|\TM-\frac89\right|>\frac{\delta|\delta-\dx|}{1000}
+ \quad(\delta\ne\dx).
+\end{equation}
+\end{theorem}
+
+\newpage
+
+% ---- direction ----
+\begin{theorem}[Local ordering without a smallness assumption on $h$]\label{th:local}
+Fix any $0<\sigma<1$ and $0<h<q$. For $\delta>0$ let
+\[
+ L_b=p_0-p_b,\qquad L_M=\pM-p_0,\qquad L_N=\pN-p_0,\qquad
+ L_0=2h\delta^2/\sigma .
+\]
+The four lengths $L_b,L_0,9L_M,8L_N$ are asymptotically equivalent
+as $\delta\downarrow0$. For all sufficiently small positive $\delta$,
+each strict inequality in the left column holds precisely under the
+condition on the right. In every other case the corresponding strict
+reverse inequality holds, including at equality in the cutoff for
+$J_0$.
+\begin{center}
+\normalfont\begin{tabular}{@{}ll@{}}
+\toprule
+Comparison & Necessary and sufficient condition\\
+\midrule
+$L_b>L_0$ & $J_0<20/21$\\
+$L_b>9L_M$ & $J_0<50/47$\\
+$L_b>8L_N$ & $J_0<15/14$\\
+$9L_M>8L_N$ & $J_0<5/2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In particular the full chain~\eqref{eq:chain} holds locally if and
+only if $J_0<20/21$.
+\end{theorem}
+
+Theorem~\ref{th:local} concerns the last equality $p_b$ whether or
+not there were earlier changes. Its cutoffs follow from two
+independent expansions, one at the critical traveling front and one
+at the stationary front. The second-order terms decide the borderline
+cases.
+
+
+The parameter ranges in these statements play different roles.
+In the three-transition region $R\ge15$, whereas $J_0\ge49/20$
+forces $R<0.9$ and allows only one change of selection when
+$\delta>0$. Thus crossing $8/9$ as $a$ varies is distinct from
+changing speed selection as $p$ varies.
+
+
+% ---- globalstatement ----
+\begin{theorem}[Three changes in the ordering of lengths]\label{th:globalspacing}
+Fix $\sigma,h$ satisfying~\eqref{eq:small} and vary $\delta$ over
+$(0,R)$ by~\eqref{eq:invert}. Then $L_0>9L_M>8L_N$ throughout.
+The length $L_b$ has an upward jump immediately to the right of
+$\dc$. There exist unique values
+\[
+ 2<\delta_0<\delta_M<\delta_N<3R/11
+\]
+at which $L_b$ equals $L_0,9L_M,8L_N$, respectively. In each
+comparison $L_b$ is strictly larger before the indicated value and
+strictly smaller after it. Uniformly in $\sigma$ as $R\to\infty$,
+\begin{equation}\label{eq:globalscale}
+ \begin{aligned}
+ \delta_0&=\sqrt{R/2}-\tfrac14+O(R^{-1/2}),\\
+ \delta_M&=R/10+\tfrac{27}{20\sqrt5}\sqrt R+O(1),\\
+ \delta_N&=R/9+\tfrac{16}{27}\sqrt R+O(1).
+ \end{aligned}
+\end{equation}
+\end{theorem}
+
+In Theorem~\ref{th:selection} we vary the vaccination rate $p$ on
+a single path. In Theorem~\ref{th:globalspacing} we compare paths
+by varying $\delta$. Each of the paths at $\delta_0,\delta_M,\delta_N$
+has just one change of selection.
+
+
+\paragraph{Plan of the proofs.}
+Sections~\ref{sec:mono}--\ref{sec:geom} prove the selection and
+transition statements of Theorem~\ref{th:selection}.
+We first order the thresholds in a normalized family, then show that
+the physical path crosses the threshold exactly once away from $p_0$.
+Near $p_0$ the remaining intersections are zeros of a strictly convex
+function. Sections~\ref{sec:bistable}--\ref{sec:spacing} construct the
+bistable fronts, establish speed continuity including~\eqref{eq:join},
+and derive the spacing bounds.
+Sections~\ref{sec:threshold} and~\ref{sec:cross} complete the proof of
+Theorems~\ref{th:ratio} and~\ref{th:local}.
+Section~\ref{sec:globalspacing} proves Theorem~\ref{th:globalspacing}
+by comparing stationary fronts under a simultaneous rescaling of
+space and amplitude. Appendix~\ref{sec:cert} provides a finite
+procedure with explicit error bounds for the examples. All terminating
+decimals used as bounds denote exact rational numbers.
+
+
+% ---- monostable ----
+\section{An ordered family of monostable fronts}\label{sec:mono}
+\subsection{Reduction and the invariant rectangle}
+For a bounded front, $S+I+V-1$ solves
+$Z''+cZ'-\mu Z=0$ on $\R$, hence vanishes identically.
+Set
+\[
+ U=I,\quad W=q(p/A-V),\quad C=qp(1+\sigma/A),\quad
+ \Delta=\sigma b-a-\sigma p.
+\]
+On the invariant plane of unit total density the system becomes
+\begin{equation}\label{eq:uw}
+ U_t=U_{xx}+U(r-U+W),\qquad
+ W_t=W_{xx}+CU-(A+\sigma U)W .
+\end{equation}
+Write $F_p$ for this reaction vector. A positive equilibrium has
+the form $(v,v-r)$, where
+\begin{equation}\label{eq:Q}
+ \begin{aligned}
+ Q(v)&=(r-v)(A+\sigma v)+Cv=Ar+\Delta v-\sigma v^2\\
+     &=(b-v)(a+\sigma v)-p(h+\sigma v)=0 .
+ \end{aligned}
+\end{equation}
+If $r>0$, there is one positive root $E$. If $p>p_0$, write
+$x=\sigma(p-p_0)/h$. In units $v=h e/\sigma$, the root equation
+becomes $e^2-(\delta-x)e+x=0$. Two positive roots $E>F$ exist
+precisely for $\delta>0$ and $0<x<T^2$. This proves~\eqref{eq:fold}.
+Write $B_+=(E,E-r)$ and, where defined, $B_-=(F,F-r)$.
+
+Every physical front lies in the order interval $[0,B_+]$.
+Indeed, $W$ cannot have a negative minimum. At extrema, including
+limiting endpoint values, $M=\sup U$ satisfies
+\[
+ \sup W\le CM/(A+\sigma M),\qquad M\le r+\sup W .
+\]
+Thus $Q(M)\ge0$, giving the claim. Conversely $E<b<1$ by
+\eqref{eq:Q}, so on this rectangle
+$V\ge p(1-E)/(A+\sigma E)>0$. The recovered $S=1-U-V$ is positive
+at both ends and cannot have a nonpositive minimum by the first
+equation of~\eqref{eq:siv}. In fact
+$S\ge\mu/(1+\mu+p)$. The two off-diagonal derivatives of $F_p$ are
+\[
+ U\ge0,\qquad C-\sigma W\ge CA/(A+\sigma E)>0 .
+\]
+The rectangle is invariant by comparison, and the system is strongly
+coupled wherever $U>0$. Here and below $X\gg0$ means that both entries
+are strictly positive.
+
+\subsection{Spreading speed and comparison}
+For $r>0$ the only equilibria in this rectangle are $0$ and $B_+$.
+The linearization at zero has the positive eigenvalue $r$ with
+eigenvector $(1,C/(A+r))\gg0$. The reactions are autonomous and smooth
+with bounded derivatives on the rectangle, and both diffusivities are
+one. Hence \cite[Theorem~4.2]{LWL} gives a single spreading speed
+$c_*$, a nonincreasing front for every $c\ge c_*$, and no connecting
+front below $c_*$. A linear upper bound on the reactions gives
+finiteness by heat kernel comparison. The derivatives of both
+components of a nonincreasing front are strictly negative by the
+strong maximum principle applied to the differentiated equations.
+If $c\le0$, the first equation gives $U''<0$ on the right tail,
+which is impossible. If $0<c<2\sqrt r$, the function
+$\ee^{c\xi/2}U$ solves an equation of the form $Z''+a(\xi)Z=0$
+with $a$ bounded below by a positive constant on the right tail.
+Sturm comparison rules this out. Thus $c_*\ge2\sqrt r$.
+
+We use the spreading property for data equal to a small positive
+constant vector far to the left and zero far to the right, with a
+nonincreasing interpolation. Along rays of positive speed below $c_*$
+the solution approaches $B_+$, and along faster rays it approaches
+zero. An upper solution moving at speed $c$ and covering such data
+bounds $c_*$ from above if its first component decays to zero ahead
+of it. We call $P''+cP'+F_p(P)$ the residual. The residual of an
+upper solution is nonpositive and that of a lower solution is
+nonnegative.
+
+
+% ---- sloped ----
+\begin{lemma}[A quantitative speed comparison]\label{lem:strict}
+Put $p_{\max}=\pN$ if $\delta>0$ and $p_{\max}=p_0$ otherwise.
+Fix $B>0$. Suppose $0<p_1<p_2\le p_{\max}$ and that there is a
+decreasing front of speed $|c_1|\le B$ at $p_1$. There is a constant
+$\zeta>0$, independent of $p_1,p_2$ and of the front, such that
+\[
+ c_2\le c_1-\zeta(p_2-p_1)
+\]
+if $p_2<p_0$ and $c_2=c_*(p_2)$, or if $p_2>p_0$ and $c_2$ is the
+speed of any decreasing front there. In particular $c_*$ decreases
+strictly on $(0,p_0)$.
+\end{lemma}
+\begin{proof}
+Use $Y=-qV$. The reactions are $U(b-U+Y)$ and
+$-qp+qpU-(A+\sigma U)Y$. Let $P_1=(U,Y)$ be the first wave.
+Both $-Y'$ and $-U'/U$ are bounded by a constant $D_0$ depending
+only on the fixed parameters and $B$. For the first bound use the
+equation for $Y'$ starting at a point of bounded derivative in each
+unit interval. For the second, $H=-U'/U$ satisfies
+$H'=H^2-c_1H+b-U+Y$, which forces blow-up above a sufficiently
+large level since $U,Y$ are bounded uniformly.
+
+Write $d_p=p_2-p_1$, $A_i=a+p_i$, $M=a+p_{\max}+\sigma$ and
+$S_{\min}=\mu/(1+\mu+p_{\max})$. Choose positive $\epsilon,\zeta$
+so that
+\[
+ \epsilon<\frac{qa(1-b)}{M^2},\qquad
+ \epsilon M<qS_{\min}/2,\qquad
+ \zeta D_0<\min\{\epsilon,qS_{\min}/2\}.
+\]
+For $\bar P=(U,Y-\epsilon d_p)$ at rate $p_2$ and speed
+$c_1-\zeta d_p$ the residuals divided by $d_p$ are
+\[
+ -\epsilon U-\zeta U',\qquad
+ -qS+\epsilon(A_2+\sigma U)-\zeta Y'.
+\]
+Both are strictly negative. They remain so at any higher speed.
+The right limit of $\bar Y$ exceeds $-qp_2/A_2$ since
+$q(p_2/A_2-p_1/A_1)=qa d_p/(A_1 A_2)$.
+If $p_2<p_0$, a translate covers the small initial data above in
+the coordinates at $p_2$. The reactions are cooperative on
+$U\ge0$, $Y\le0$. The spreading property gives the bound.
+
+Now suppose $p_2>p_0$ and take a decreasing front $P_2=(U_2,Y_2)$.
+The upper root $E$ decreases strictly with $p$ wherever the two
+fronts exist, by $Q_p(v)=-h-\sigma v<0$ and the quadratic formula.
+Also $V_+=p(1-E)/(A+\sigma E)$ increases by at least
+$a(1-b)d_p/M^2$ between the two rates, by first changing $p$ at
+fixed $E$ and then decreasing $E$. Thus the left limit of $\bar P$
+strictly dominates that of $P_2$ in both entries.
+
+Suppose $c_2\ge c_1-\zeta d_p$. At speed $c_2$, slide $P_2$ from
+the left below $\bar P$. For sufficiently large left translations
+the ordering holds on any fixed left half-line by the left limit gap
+and compactness on the remaining finite part. On the right,
+$Y_2<\min\{-b,\bar Y(+\infty)\}$ sufficiently far out, since
+$r(p_2)<0$. This holds uniformly for all large left translations
+and also, with a possibly later starting point, for any bounded set
+of translations. At a positive interior maximum of $U_2-U$ there,
+\[
+ U_2(b-U_2+Y_2)-U(b-U+\bar Y)
+ =(U_2-U)(b+Y_2-U_2-U)+U(Y_2-\bar Y)<0,
+\]
+contradicting the residuals. This starts the slide and prevents
+loss of order on the right. Moving $P_2$ far enough to the right
+violates the order, so a finite contact must occur. Cooperativity
+and the strict residuals exclude it.
+\end{proof}
+
+
+\subsection{Independent normalized parameters}
+Rescale time and space by $r$ and $\sqrt r$, and set
+\[
+ (u,w)=(U,W)/r,\qquad s=c/\sqrt r,\qquad
+ \alpha=A/r,\qquad m=C/(A+r).
+\]
+In the rescaled wave coordinate the equations are
+\begin{equation}\label{eq:norm}
+ \begin{aligned}
+ u''+su'+u(1-u+w)&=0,\\
+ w''+sw'+m(1+\alpha)u-(\alpha+\sigma u)w&=0 .
+ \end{aligned}
+\end{equation}
+Denote these reactions by $f_1,f_2$ and regard $\alpha,m>0$ as
+independent for fixed $\sigma$. The positive equilibrium is $(K,K-1)$,
+where $K>1$ is the unique positive zero of $f_2(u,u-1)$. The same
+spreading theorem applies on $[0,(K,K-1)]$ and gives a minimum
+speed $s_*\ge2$. Increasing $m$ increases both $K$ and $f_2$,
+so comparison from common small data makes $s_*$ nondecreasing.
+For $m\le1$, $f_2(u,u)-f_1(u,u)\le0$. Starting below $w=u$
+bounds $u$ from above by the solution of $u_t=u_{xx}+u$, hence
+$s_*=2$.
+
+The set $\{s_*=2\}$ is relatively closed. For a convergent sequence
+of positive parameters having speed-two waves, translate so that
+$u(0)=K/2$. Bounded reactions and monotonicity give uniform derivative
+bounds by integrating the equations from a point of bounded derivative
+in each unit interval. Local compactness gives a limiting solution.
+Its two limits are equilibria, as follows by translating the profile
+to either end and taking a further limit. The phase condition
+identifies them and excludes a constant.
+
+When comparing with nonnegative upper solutions outside the rectangle,
+the second reaction difference can be written
+\[
+ [m(1+\alpha)-\sigma w](u-\bar u)
+       -(\alpha+\sigma\bar u)(w-\bar w).
+\]
+The cross coefficient is positive because $(u,w)$ is the true
+solution. The first difference has nonnegative cross coefficient
+as well. This justifies the upper comparisons used below.
+
+\begin{lemma}[Sliding with a prescribed decay rate]\label{lem:slide}
+Suppose a positive nonincreasing test profile has strictly positive
+residuals for~\eqref{eq:norm} at speed $s_0\ge2$, a left limit
+strictly below $(K,K-1)$ in both components, and right tail
+$O(\ee^{-\lam\xi})$ with
+$\lam>\lam_+(s_0)=(s_0+\sqrt{s_0^2-4})/2$.
+Then $s_*>s_0$. It suffices that the profile be $C^1$, piecewise
+$C^2$, with the strict inequalities holding from both sides at joins.
+\end{lemma}
+\begin{proof}
+Suppose $s_*\le s_0$ and take a decreasing minimum-speed wave.
+For $H=-u'/u$,
+\[
+ H'=H^2-s_* H+1-u+w,\qquad
+ \limsup_{\xi\to+\infty} H\le\lam_+(s_*).
+\]
+Indeed, above any fixed larger level the derivative is uniformly
+positive far to the right, and quadratic growth then gives blow-up.
+Also $w\ge\kappa u$ for a small $\kappa>0$, since
+$f_2-\kappa f_1>0$ at $w=\kappa u$ for $0<u\le K$ and this
+difference decreases in $w$. A negative minimum of $w-\kappa u$
+is impossible. Both true components therefore dominate the test tail
+by a factor tending to infinity. Translate the test sufficiently far
+to the left to put it below the wave, then move it right to first
+contact. The left gap and the right tail comparison are uniform over
+bounded shifts, so contact occurs at a finite point. At the slower
+speed the residual is still strictly positive, contradicting the
+second derivative test and cooperativity in the touching component.
+At a join one uses the one-sided second derivative.
+\end{proof}
+
+
+% ---- barriers ----
+\begin{lemma}[Explicit tests]\label{lem:tests}
+For $t=m-1>0$ the following two tests give sufficient conditions.
+\begin{align}
+ (2\alpha+9)t^2+(1+\sigma)t<\sigma
+   &\quad\Longrightarrow\quad s_*=2, \label{eq:testL}\\
+ 2\alpha t^2>m(\sigma+t)
+   &\quad\Longrightarrow\quad s_*>2. \label{eq:testP}
+\end{align}
+\end{lemma}
+\begin{proof}
+For $k>0$ let $H>0$ solve $1+tH-kH^2=0$, and put
+\[
+ y=(1+\ee^{\lam\xi})^{-1},\quad u=Hy,\quad w=mu-ku^2,\quad
+ \lam=H\sqrt{k/2},\quad s=\lam+\lam^{-1}.
+\]
+The first residual vanishes. The second divided by $u^2$ is
+\begin{equation}\label{eq:parabola}
+ k(\alpha+2)-m(t+\sigma)+k(\sigma+3m-2)Hy
+             -2k^2H^2y^2-k^2H^2(1-y)^2 .
+\end{equation}
+Take $k=2t^2$, so $H=1/t$ and $\lam=1$. Dropping the last two
+terms and setting $y=1$ in the linear term gives the bound
+$(2\alpha+9)t^2+(1+\sigma)t-\sigma$. Under~\eqref{eq:testL},
+$t<1/3$, so $w$ is positive and decreasing. This upper solution
+gives $s_*=2$.
+
+For~\eqref{eq:testP}, the concave polynomial in~\eqref{eq:parabola}
+has value $2\alpha t^2-m(\sigma+t)$ at zero and a value larger by
+$2t(1+\sigma+t)$ at one. A slight decrease of $k$ preserves strict
+positivity on $[0,1]$ and makes $\lam>1$ since
+$\lam^2=(1+tH)/2$. If the vertex of $mu-ku^2$ lies in $(0,H)$,
+continue $w$ by its maximum $W_0$ for larger $u$. This increases
+the first residual. At the vertex $w'=0$, $w''<0$ on the curved side,
+hence $f_2>0$ there. In particular $m(1+\alpha)-\sigma W_0>0$,
+so the residual stays positive along the constant part. In either
+case the left limit $(H,W_0)$, using $W_0=H-1$ if unmodified,
+has $H\le W_0+1$ and $f_2(W_0+1,W_0)>0$. Thus $W_0+1<K$.
+Decreasing $s$ slightly while keeping $s>2$ makes both residuals
+strictly positive and gives $\lam>\lam_+(s)$. Apply
+Lemma~\ref{lem:slide}.
+\end{proof}
+
+\begin{proposition}[Ordering of the threshold]\label{prop:theta}
+There is a continuous function $1<\theta(\alpha)<\infty$ such that
+$\LL$ holds exactly for $m\le\theta(\alpha)$. It tends to one as
+$\alpha\to\infty$. If $\alpha_2>\alpha_1>0$, then
+\begin{equation}\label{eq:orderTheta}
+ \begin{aligned}
+ \theta(\alpha_2)&\le\theta(\alpha_1),\\
+ (1+\alpha_2)\theta(\alpha_2)-(1+\alpha_1)\theta(\alpha_1)
+     &>q(\alpha_2-\alpha_1).
+ \end{aligned}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Monotonicity in $m$, closedness, and~\eqref{eq:testL} give the lower
+endpoint property. To see finiteness even for small $\alpha$, put
+$m=24$, $y=(1+\ee^{2\xi})^{-1}$ and use $(8y,16y)$ at speed two.
+The residuals divided by the corresponding components are $1+8y^2$
+and $12+11\alpha-8\sigma y-8y(1-y)$, both positive. The left
+plateau is strictly below equilibrium since $f_2(17,16)>0$.
+Lemma~\ref{lem:slide} applies. The limit is a consequence of
+\eqref{eq:testP} at every fixed $m>1$.
+
+For $m>1$, $f_2(1/\sigma,1/\sigma-1)>0$, hence
+$l=1-1/K>q$. Along any decreasing wave
+\begin{equation}\label{eq:cone}
+ lu\le w\le mu .
+\end{equation}
+Indeed $f_2-kf_1$ is strictly decreasing in $w$ for $k>0$, and
+\[
+ \begin{aligned}
+ f_2(u,lu)-lf_1(u,lu)&=l(\sigma-1/K)u(K-u),\\
+ f_2(u,mu)-mf_1(u,mu)&=-m(\sigma+m-1)u^2 .
+ \end{aligned}
+\]
+The two inequalities follow at a putative wrong extremum, including
+the left endpoint for the upper bound.
+
+At $m=\theta(\alpha_2)$, the speed-two wave for $\alpha_2$ is an
+upper solution for $\alpha_1$ by $w\le mu$. Conversely use the wave
+at $(\alpha_1,\theta(\alpha_1))$ as an upper solution at $\alpha_2$
+with $(1+\alpha_2)m=(1+\alpha_1)\theta(\alpha_1)+l_1(\alpha_2-\alpha_1)$,
+where $l_1$ is its value of $l$. This uses $w\ge l_1u$.
+Since $l_1>q$, we obtain~\eqref{eq:orderTheta}. The two bounds imply
+local Lipschitz continuity.
+\end{proof}
+
+\subsection{Two tests excluding repeated transitions}\label{sec:filters}
+For $0<h<q$, put $v=A_0/A$, $d=h/A_0$ and
+$\kappa=Rd-h=\sigma+\delta d$. Along a path $p$ increases from $0$
+to $p_0$ as $v$ decreases from $q/h$ to one. Direct calculation gives
+\begin{equation}\label{eq:vpath}
+ \begin{aligned}
+ r&=h(v-1),& e:=1/\alpha&=dv(v-1),\\
+ m+\sigma&=\frac{1+\kappa v}{1+e},&
+ (1+\alpha)m&=(q-hv)\left(\alpha+\frac{\sigma}{h(v-1)}\right).
+ \end{aligned}
+\end{equation}
+
+\begin{proposition}\label{prop:filters}
+If $R\le(1+\sqrt h)^2$, a path with $\delta\le0$ is entirely of
+type $\LL$, and a path with $\delta>0$ changes once from $\LL$ to
+$\PP$. Independently, for fixed $\sigma,a$, allowing any positive
+rates with $r>0$, a pushed front is possible if and only if
+\begin{equation}\label{eq:cut}
+ a<\frac{\sigma(1-\sqrt\sigma)}{1+\sqrt\sigma}.
+\end{equation}
+The maximum of this cutoff over $0<\sigma<1$ is
+$((\sqrt5-1)/2)^5$.
+\end{proposition}
+\begin{proof}
+If $\kappa\le0$, then $m+\sigma\le1$. Otherwise the sign of $m_v$
+is that of $\kappa+d-2dv-\kappa dv^2$, a strictly decreasing
+function of $v$. Positivity at $v=1$ requires
+$-Rd^2+(R-1+h)d-h>0$, hence $R-1+h>2\sqrt{Rh}$, or
+$R>(1+\sqrt h)^2$. In its absence $m$ increases strictly with $p$,
+as does $\alpha$. Now $m(0)=0$ and $m(p_0)=1+\delta d$ by continuous
+extension. Apply Proposition~\ref{prop:theta}.
+
+For the second assertion the reduction and the normalized tests
+need only $r>0$. A pushed front requires $C>A$, and
+\[
+ A(C-A)=-\sigma p^2+[q\sigma-(1+\sigma)a]p-a^2 .
+\]
+This is positive somewhere on $p>0$ precisely under~\eqref{eq:cut}.
+Conversely fix such a $p$ and increase $h$ toward $qa/A$ from below.
+Then $r\downarrow0$, $m\to C/A>1$ and $\theta(\alpha)\to1$.
+Such rates can be realized as in~\eqref{eq:invert}.
+For $u=\sqrt\sigma$ the derivative of $u^2(1-u)/(1+u)$ has the sign
+of $1-u-u^2$, giving the stated maximum.
+\end{proof}
+
+
+
+% ---- path ----
+\section{The first transition and the approach to the threshold}\label{sec:path}
+We now impose~\eqref{eq:small}. The quantity
+$M_0=\max\{16,10+30\sigma\}$ satisfies
+$\sigma q/h\ge M_0$, hence $R\ge15$ and $\rho\le0.075$.
+We use $v$ from~\eqref{eq:vpath} to compare different paths at the
+same point of the interval $1<v<q/h$. Increasing $\delta$ at fixed
+$v$ decreases $\alpha$. The last expression in~\eqref{eq:vpath}
+has slope $q-hv<q$ as a function of $\alpha$. Consequently
+\begin{equation}\label{eq:transferdelta}
+ (1+\alpha)(m-\theta(\alpha))
+ \quad\text{increases strictly with $\delta$ at fixed $v$}.
+\end{equation}
+This is the reason one reference path will suffice.
+
+\subsection{A common interval of pushed fronts}
+Use a subscript minus for evaluation at $\delta_-=-1/20$.
+Set $K_0=Rd_-$ and define $S_0>0$ and $v_R$ by
+\[
+ K_0 S_0^2+2S_0-1=R,\qquad
+ v_R=(1-3d_-/(4\sigma))^{-1}.
+\]
+Here $K_0/\sigma=1+h/\sigma-d_-/(20\sigma)\le17/16$, so
+$25K_0+9<10+29\sigma\le R$ and $S_0>5$.
+Also $d_-(q/h)^2>1$ gives $S_0<q/h$, and
+$\sigma/d_->M_0-1$ gives $v_R<1.06$.
+For every path in~\eqref{eq:small}, $\kappa>0$ by
+$\kappa=Rd-h$ and the lower bound on $\sigma/d_-$. For $v\ge S_0$,
+\[
+ dv^2+(2v-1)d/\kappa>d_- S_0^2+(2S_0-1)/R=1.
+\]
+Thus $m_v<0$ and both $m$ and $\alpha$ increase with $p$ on
+that part of the path.
+
+\begin{lemma}\label{lem:bridge}
+All paths in~\eqref{eq:small} are of type $\PP$ for $v_R\le v\le S_0$.
+In $S_0<v<q/h$ there is exactly one transition, from $\LL$ to $\PP$
+as $p$ increases.
+\end{lemma}
+\begin{proof}
+It suffices by~\eqref{eq:transferdelta} to check the reference path.
+There put $x=v-1$, $B=d_-v/\sigma$, $j=(1+\sigma)B$ and
+$J=1-j-B/(20x)$. Then $t=m-1=\sigma xJ/(1+e)$.
+Where $J>0$, condition~\eqref{eq:testP} is
+\begin{equation}\label{eq:bridge}
+ \frac e2(1+1/t)(1+\sigma/t)
+ =\frac{d_-}{2\sigma}\frac{1+x}{x}
+  \left(\sigma x+\frac{1+e}{J}\right)
+  \left(x+\frac{1+e}{J}\right)<1 .
+\end{equation}
+The function $J$ is concave in $x$. If $J>0$ at both endpoints
+then $0<J<1$ on the interval. Replace $1/J$ by the partial sums of
+$\sum_{n\ge0}(1-J)^n$. The resulting expressions are Laurent
+polynomials with nonnegative coefficients. Since every integer
+power of $x$ is convex for $x>0$, their pointwise limit is convex.
+It remains to check the two endpoints.
+
+\emph{The endpoint $v=S_0$.}
+Write $S=S_0$ temporarily and set
+$T_0=\sigma(S-1)^2/(2S-1)$, $\beta=K_0/\sigma$, $g_0=2/25$.
+Substitution from~\eqref{eq:vpath} gives
+\[
+ \frac{t}{T_0}=1-\frac{S}{(S-1)(1+K_0S)}
+ \left(\beta-1+\frac{\beta}{20(S-1)}\right).
+\]
+The parenthesis is at most $1/16+17/(16\cdot80)<g_0$. Replacing it
+by $g_0$ gives a positive lower bound $a_S$ for $t/T_0$.
+In~\eqref{eq:bridge} bound the product by
+$(1+1/T_0)(1+\sigma/T_0)/a_S^2$ and use $\beta<1+g_0$.
+The resulting bound for the whole left side is
+\[
+ \Psi(S,K_0)=\frac12\left(\frac S{S-1}\right)^3
+ \frac{1+(g_0-K_0)(2S-1)/(K_0S^2+2S-1)}
+      {[1-g_0S/((S-1)(1+K_0S))]^2}.
+\]
+It decreases with $K_0\ge0$ by inspection of numerator and
+denominator. If $S\ge8$, then $\Psi(S,K_0)\le\Psi(8,0)<1$.
+If $5<S<8$, replace $K_0$ by its lower bound $(16-2S)/S^2$ and
+put $S=(5+8X)/(1+X)$. After this substitution $1-\Psi$ has
+denominator $18(1+X)(7X+4)(424X^2+855X+350)^2$ and numerator
+coefficients, in ascending order,
+\[
+ (274375,\ 2962625,\ 10838350,\ 18085870,\ 14507582,\ 5110048,\ 533376).
+\]
+Thus $J>0$ and~\eqref{eq:bridge} holds there.
+
+\emph{The endpoint $v=v_R$.}
+For use also on neighboring paths let
+$-1/20\le\delta\le1/6$ and introduce
+\begin{equation}\label{eq:z}
+ \begin{aligned}
+ z&=\sigma(p_0-p)/h=(\sigma/d)(1-1/v),& A&=A_0-hz/\sigma,\\
+ B&=h/(\sigma A),\quad j=(1+\sigma)B,&
+ L&=\delta+z,\quad N=L-jz.
+ \end{aligned}
+\end{equation}
+For $0<z\le3/4$ we have $\sigma A/h>M_0-2$ by~\eqref{eq:invert}.
+In particular
+\begin{equation}\label{eq:box}
+ B<1/14,\quad j<0.086,\quad h/A<1/38,\quad
+ e=(h/A)Bz<\min\{1/600,jz/64\}.
+\end{equation}
+The first three inequalities follow by splitting at $\sigma=1/5$,
+and the last uses $(8+30\sigma)(1+\sigma)>64\sigma$.
+Now $t=\sigma BN/(1+e)$. For $N>0$,
+\begin{equation}\label{eq:localtests}
+ \frac{2\alpha t^2}{\sigma}=\frac{2N^2}{z(1+e)^2},\qquad
+ m(1+t/\sigma)\le(1+jL/2)^2.
+\end{equation}
+The product bound follows by the arithmetic-geometric mean inequality.
+At $v_R$ on the reference path $z=3/4$, $L=0.70$, and
+$N>0.70-0.75(0.086)$. The first quantity in~\eqref{eq:localtests}
+exceeds $1.07$ and the second is less than $1.062$. This proves
+\eqref{eq:testP}, equivalently~\eqref{eq:bridge}.
+Finally $m=0$ at $p=0$, so the monotonicities before $S_0$ and
+\eqref{eq:orderTheta} give exactly one initial transition.
+\end{proof}
+
+At $\delta=1/6$ the first quantity in~\eqref{eq:localtests} is
+at least $8\delta(1-j)/(1+e)^2>1.20$ and the second is below $1.09$.
+On $1<v\le v_R$ every path has $z\le3/4$. Hence by
+\eqref{eq:transferdelta} all $\delta\ge1/6$ in~\eqref{eq:small}
+give only one transition. For $-1/20\le\delta\le1/6$,
+$z(v_R)\ge(3/4)(1-(13/60)/(16-19/20))>1/2$ by~\eqref{eq:invert}.
+We next treat $1/4\le z\le3/4$, leaving $0<z\le1/4$ to the analysis
+of the critical wave.
+
+
+% ---- transfer ----
+\subsection{Transferring a speed-two wave to a nearby rate}
+\begin{lemma}\label{lem:transfer}
+For $-1/20\le\delta\le1/6$ and $1/4\le z\le3/4$, type $\LL$
+persists in the direction of increasing $p$ as long as $z$ stays in
+this interval.
+\end{lemma}
+\begin{proof}
+Here $N>0$. Suppose a speed-two wave exists, and put $D_0=mu-w$,
+$Z=w-u$. By~\eqref{eq:cone}, $-u/K\le Z\le tu$.
+With $H=-u'/u$, $H'=(H-1)^2+Z\ge H(H-2)$, so $0\le H\le2$.
+For $\mathcal L=\partial_\xi^2+2\partial_\xi-\alpha-(\sigma+m)u$
+we obtain
+\[
+ \mathcal L D_0=-m(t+\sigma)u^2,\qquad
+ \mathcal L(u^2)/u^2=2(H^2-1-Z)-\alpha-(\sigma+m)u\le8-\alpha .
+\]
+Comparing at both ends and using the maximum principle yields
+\begin{equation}\label{eq:D0}
+ 0\le D_0\le\frac{m(t+\sigma)}{\alpha-8}u^2 .
+\end{equation}
+For a nearby parameter pair $(\tilde\alpha,1+\tilde t)$ on the
+path, set $l=t/\tilde t$ and test $(lu,w+(l-1)u)$ at speed two.
+The first residual remains zero, and the second becomes
+\[
+ (\tilde\alpha-\alpha)D_0
+ -(l-1)u\{\sigma(l+1)u+(1+\sigma)Z\}.
+\]
+Here $\alpha_p>0$ and $t_p<0$ since $N_z=1-j(1+Bz)>0$ and
+$(\log(A+r))_z=-B\Omega$, with
+$\Omega=[1-(h/A)(1+Bz)]/(1+e)>0.97$.
+Dividing by $u^2$ and using~\eqref{eq:D0}, we obtain a strictly
+negative upper bound for every sufficiently small increase of $p$
+if
+\begin{equation}\label{eq:cost}
+ 2\mathcal D>C_+,\qquad
+ \mathcal D=-\frac{t_p\alpha}{t\alpha_p},\qquad
+ C_+=\frac{m(1+t/\sigma)}{(1-8e)(1-(1+\sigma)/(2\sigma K))}.
+\end{equation}
+The new second component is at least $(l-1/K)u>0$, so this upper
+solution suffices.
+
+For clarity we verify the uniform margin in~\eqref{eq:cost}.
+Let $w_0=z/L$ and $\nu=2w_0-1$. Logarithmic differentiation and
+the equilibrium equation give
+\begin{align}
+ 2\mathcal D-1
+ &=\frac{\nu-2jw_0(1-w_0+Bz)/(1-jw_0)-2Bz(1-\Omega)}
+          {1+2Bz},\label{eq:D}\\
+ Ke&=\tfrac B2(L+\sqrt{L^2+4z}),\qquad
+ K^{-1}\le(h/A)\sqrt z .\notag
+\end{align}
+We have $w_0\le1.25$. The sum subtracted from $\nu$ is at most
+$0.69j$, using $w_0(1-w_0+Bz)\le(1+Bz)^2/4$ and $Bz\le0.75j$.
+Also $1+2Bz<9/8$, and
+\[
+ C_+\le\frac{(1+jL/2)^2}{(1-jz/8)(1-j\sqrt z/2)} .
+\]
+The following bounds follow by~\eqref{eq:box}.
+\begin{center}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+$z$ & $\nu$ at least & $L$ at most &
+$2\mathcal D$ exceeds & $C_+$ below\\
+\midrule
+$[1/4,1/2]$ & $1/5$ & $2/3$ & $1+1.4j$ & $1+1.2j$\\
+$[1/2,3/4]$ & $1/2$ & $11/12$ & $1+3.8j$ & $1+1.7j$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the last column subtract one, divide by $j$, and bound the
+result by $(L+a_1+a_2+0.086L^2/4)/
+[(1-0.086a_1)(1-0.086a_2)]$ with
+$a_1=z/8$, $a_2=\sqrt z/2$, using the row maxima.
+This proves the local assertion. A first endpoint of persistence
+would itself be in $\LL$ by closedness, so the same construction
+continues to the end of the interval.
+\end{proof}
+
+
+
+% ---- critical ----
+\section{A critical family with prescribed decay}\label{sec:critical}
+It remains to determine the type when $z=y^2$ with $0<y\le1/2$ and
+$-1/20\le\delta\le1/6$. A direct construction of waves avoids the
+need to differentiate a family obtained solely by comparison.
+In this section fix $\sigma$ and put
+\begin{equation}\label{eq:ell}
+ \ell=\alpha^{-1/2}=\frac{hy}{\sqrt\sigma A},\qquad
+ D=\frac{1+\sigma}{\sqrt\sigma},\qquad
+ L_*=\min\{0.024,0.064/D\},\qquad \tau=\ell/L_* .
+\end{equation}
+Thus $0.048\le DL_*\le0.064$. Since $\sigma A/h>M_0-1.5$,
+\begin{equation}\label{eq:tau}
+ \frac{\tau}{y}=B\max\left\{\frac{\sqrt\sigma}{0.024},
+                 \frac{1+\sigma}{0.064}\right\}<\frac43 .
+\end{equation}
+For the first term use $8.5+30\sigma\ge2\sqrt{255\sigma}$ and
+for the second split at $\sigma=1/5$. In particular $\tau<2/3$.
+
+\subsection{Profile equations}
+We vary $m$ at fixed $\ell$, and prescribe an exponential rate $\lam$
+near one, with $s=\lam+\lam^{-1}$. Define $T_1>0$ by
+\begin{equation}\label{eq:dr}
+ \dr=\frac{(1+\ell^2)(m-1)+(1+\sigma)\ell^2}{\sqrt\sigma\,\ell}
+     =\sqrt{T_1}-1/\sqrt{T_1}.
+\end{equation}
+On the physical path $\dr=(\delta+y^2)/y$. Set
+$u=\sqrt{T_1}\,Y/(\sqrt\sigma\,\ell)$,
+$\VV=1-u+w$, and $\eta=D\ell\sqrt{T_1}$.
+Equations~\eqref{eq:norm} become
+\begin{equation}\label{eq:profile}
+ Y''+sY'+Y\VV=0,\qquad
+ \ell^2(\VV''+s\VV')=(1+\eta Y)\VV-(1-Y)(1+T_1Y).
+\end{equation}
+We seek a decreasing $Y$ from one to zero, with $\VV$ going from
+zero to one. At $\lam=1$ the limiting system $\ell=0$ has an
+explicit solution with $T_1=2$, $Y'=-Y(1-Y)$ and
+$\VV=(1-Y)(1+2Y)$. We will obtain quantitative control of the
+continuation of this solution.
+
+For $0<Y<1$ use the unknown functions $F,Z$ defined by
+\[
+ \begin{gathered}
+ \phi=Y(1-Y),\qquad Q_1=\sqrt{1+2F},\qquad Y'=-\lam\phi Q_1,\\
+ P=\frac{1+T_1Y}{1+\eta Y},\qquad \VV_0=(1-Y)P,\qquad
+ \VV=\VV_0+\phi Z .
+ \end{gathered}
+\]
+Here $F$ is a profile correction, unrelated to the smaller endemic
+root used in the bistable regime. Put
+\[
+ G=-\eta P+Z+(\lam^2-1)\frac F Y+
+                \frac{\lam^2+1}{2Y}(Q_1-1)^2 .
+\]
+Since $Q_1=1+F-(Q_1-1)^2/2$, the first equation reduces to
+$\lam^2[(1-Y)F_Y-4F]=2\lam^2-T_1-G$. We require $F=O(Y)$ at zero
+and boundedness at one. Multiplying by $(1-Y)^3$ and integrating,
+we obtain
+\begin{equation}\label{eq:R}
+ \begin{aligned}
+ \bar G&=4\int_0^1(1-t)^3G(t)\dd t,\qquad
+ T_1=2\lam^2-\bar G,\qquad F=\lam^{-2}\mathcal R G,\\
+ \mathcal R G(Y)&=\frac{1}{(1-Y)^4}
+                \int_Y^1(1-t)^3[G(t)-\bar G]\dd t .
+ \end{aligned}
+\end{equation}
+For the second equation set $x=\log(Y/(1-Y))$ and denote
+$x$-derivatives by dots. Write $Z=K_\ell*S$ on the $x$-line,
+with kernel $K_\ell(x)=\ee^{-|x|/\ell}/(2\ell)$. Use the abbreviations
+$M=\lam^2(1+2F)$, $B_1=P+YZ$, $l=1-2Y$. Eliminating $Y''$ gives
+\[
+ (1+\eta Y)\phi Z=\ell^2(\phi^2 M\VV_{YY}-Y\VV\VV_Y).
+\]
+Since $\phi(\phi Z)_{YY}=\ddot Z+l\dot Z-2\phi Z$ and
+$\ell^2\ddot Z=Z-S$, this identity becomes
+\begin{equation}\label{eq:S}
+ \begin{aligned}
+ S={}&(M-1)(Z-S)+\ell^2(Ml-B_1)\dot Z\\
+     &-[\eta Y+\ell^2(2M\phi+B_1l)]Z
+       +\ell^2(M\phi\VV_{0,YY}-B_1\VV_{0,Y}).
+ \end{aligned}
+\end{equation}
+
+\subsection{Uniform estimates and analytic dependence}
+\begin{lemma}\label{lem:analytic}
+For $\lam=1$ and $0<|\tau|\le1$, $|\arg\tau|\le\pi/6$,
+equations~\eqref{eq:R} and~\eqref{eq:S} have a unique fixed point
+within the bounds in the first row of Table~\ref{tab:ball}. It depends
+holomorphically on $\tau$ in the open sector. Near each fixed positive
+$\tau<1$ it continues jointly analytically in $\lam,\tau$ near $\lam=1$.
+\end{lemma}
+
+\begin{table}[ht]
+\centering
+\caption{Bounds for the simultaneous fixed point map at $\lam=1$,
+where $r_1=|\tau|$. Norms are supremum norms.}\label{tab:ball}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & $|T_1-2|$ & $\norm{F}$ & $\norm{F/Y}$ & $\norm{S}$\\
+\midrule
+Input & $0.18r_1$ & $0.06r_1$ & $0.10r_1$ & $0.016r_1^2$\\
+Strict output bound & $0.163r_1$ & $0.055r_1$ & $0.092r_1$ & $0.0151r_1^2$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}
+Use bounded continuous functions on $0<Y<1$ or equivalently on
+$x\in\R$, with the additional norm $\norm{F/Y}$ for $F$.
+The map $\Phi$ updates $T_1-2,F,S$ simultaneously from the right
+sides of~\eqref{eq:R} and~\eqref{eq:S}. Use the square roots with
+positive real part. For inputs as in the table,
+$|\eta|\le0.096r_1$ and $\Re\eta>0$.
+Also $|T_1-\eta|\le|T_1|\le2.18$, since $|\eta/T_1|<1$ and
+$|\arg(\eta/T_1)|<\pi/3$. Thus $\norm{P}\le3.18$,
+$\norm{P_Y}\le2.18$. The $L^1$ norms of $K_\ell$ and
+$\ell\dot K_\ell$ are at most $2/\sqrt3$. In particular
+\[
+ \norm{Z},\ \norm{\ell\dot Z}\le0.0185r_1^2,\qquad
+ \left\|\frac{(Q_1-1)^2}{Y}\right\|_\infty
+ \le\frac{4(0.06)(0.10)}{(1+\sqrt{0.88})^2}r_1^2<0.0064r_1^2 .
+\]
+With expectation taken under the density $4(1-t)^3$, the quantity
+$4\mathcal R G$ is the mean of $G(Y+(1-Y)t)-G(t)$. Thus
+$\norm{\mathcal R G/Y}\le\norm{G'}/5$ for differentiable $G$
+with bounded derivative. For general $G$, interpreting the first
+mean as a conditional average gives
+$|\mathcal R G|\le[1-(1-Y)^4]\norm{G}/2$.
+Use the first bound on $-\eta P$ and the second on the other terms.
+Since the mean of $t$ is $1/5$, the first three output coefficients
+are bounded by
+\[
+ 0.096+a_1+b_1,\qquad a_1+b_1/2,\qquad a_1+2b_1,\qquad
+ a_1=0.096(2.18)/5,\quad b_1=0.0249 .
+\]
+Finally $\norm{M}\le1.12$, $\norm{B_1}\le3.2$,
+$\norm{\VV_{0,Y}}\le3.18(1.096)$ and
+$\norm{\VV_{0,YY}}\le2(2.18)(1.096)$ by direct differentiation.
+With $l_0=0.024$, the last output norm divided by $r_1^2$ is at most
+\begin{align*}
+ &0.12(0.0345)+4.32l_0(0.0185)
+           +(0.096+3.76l_0^2)0.0185\\
+ &\hspace{25mm}{}+1.096l_0^2(0.56\cdot2.18+3.2\cdot3.18)<0.0151 .
+\end{align*}
+
+For fixed nonzero $\tau$ normalize by the input bounds and take the
+maximum norm. The map is holomorphic on a neighborhood of the closed
+unit ball, which it sends into a ball of radius $r_*<1$. To give
+the fixed point argument explicitly, iterate $X_{n+1}=\zeta\Phi(X_n)$
+with $X_0=0$. For $|\zeta|<1/r_*$ the iterates are bounded by one
+and holomorphic in $\zeta$. Successive differences vanish to order
+at least $n+1$ at zero. Applying Schwarz's lemma to norm-one linear
+functionals gives $\|X_{n+1}-X_n\|\le2r_*^{n+1}$ at $\zeta=1$.
+Comparing iterations from different initial values in the ball
+gives the same limit by the same argument. This proves existence and
+uniqueness in the ball.
+
+The two kernels are holomorphic as $L^1$ functions of $\ell$ in the
+open sector. The iteration converges locally uniformly. Near a fixed
+positive $\tau$ the strict margins allow small complex perturbations
+of $\lam$ and $\tau$ on a fixed ball. Indeed the additional $F/Y$
+term in $G$ is bounded in the chosen norm. This gives the asserted
+joint analyticity.
+\end{proof}
+
+
+% ---- critical2 ----
+\subsection{Identification with the minimum speed}
+We record an endpoint comparison that will also be used for
+bistable waves. Let $f$ be either reaction vector in
+\eqref{eq:uw} or~\eqref{eq:norm}. At a stable endpoint $B$ suppose
+there is a vector $e_B\gg0$ with $Df(B)e_B\ll0$. This holds at the
+upper equilibrium in both settings when the upper root is simple.
+Indeed the trace is negative and the determinant is $-EQ'(E)>0$
+in~\eqref{eq:uw}, with the corresponding formula in~\eqref{eq:norm}.
+A stable cooperative matrix maps some strictly positive vector to a
+strictly negative one, for example by integrating its positive
+semigroup against the vector of ones.
+
+\begin{lemma}[Comparison on a half-line]\label{lem:end}
+Suppose $P,Z$ take values in the order rectangle, with $P$ a lower
+solution and $Z$ an upper solution at the same speed. Assume $P\le Z$
+at the finite endpoint of a half-line and in the limit at infinity.
+If on that half-line $Z$ stays sufficiently close to the stable upper
+equilibrium, or $P$ sufficiently close to the stable zero equilibrium,
+then $P\le Z$ throughout.
+\end{lemma}
+\begin{proof}
+If $t=\max_{i,\xi}(P_i-Z_i)/(e_B)_i>0$, the maximum occurs at a
+finite interior point. In the upper-end case $t$ is small because
+$P\le B$. In the touching component,
+$f_i(P)\le f_i(Z+te_B)<f_i(Z)$ by cooperativity and the strict
+directional derivative near $B$. In the zero-end case $t$ is small
+because $Z\ge0$, and $f_i(Z)\ge f_i(P-te_B)>f_i(P)$.
+In both comparisons an auxiliary vector may slightly leave the
+rectangle. The off-diagonal derivative used to compare the two
+values with the same $i$th component depends only on that component,
+which is in the rectangle. The inequalities contradict the residuals
+at the maximum.
+\end{proof}
+
+For positive real $\tau<1$ and real $\lam$ near one the fixed point
+is real by uniqueness, $Q_1$ is bounded away from zero and
+$Q_1=1+O(Y)$. Integration of $Y'=-\lam\phi Q_1$ with $Y(0)=1/2$
+gives a global decreasing solution with
+$Y\sim a_0\ee^{-\lam\xi}$ at $+\infty$, $a_0>0$. The bounded $Z$
+gives the required limits of $\VV$. Equations~\eqref{eq:R}
+and~\eqref{eq:S} imply~\eqref{eq:profile} classically in $0<Y<1$,
+since the convolution is twice continuously differentiable and the
+integral formula for $F$ is differentiable there.
+The bounds give $\dr>D\ell$ and thus $m>1$. Recover
+$K=\sqrt{T_1}/(\sqrt\sigma\,\ell)$ and $w=u+\VV-1$.
+The second equation in~\eqref{eq:norm} implies $0<w<K-1$ by the
+maximum principle, since $0<u<K$ and $f_2(u,K-1)<0$. Differentiating
+it yields $w'<0$ from $u'<0$ and $m(1+\alpha)-\sigma w>0$.
+Both components are $O(\ee^{-\lam\xi})$ on the right.
+
+When $\lam>1$, this constructed wave has minimum speed.
+Otherwise take a slower decreasing wave. The constructed profile
+has strictly positive residuals at the slower speed and its decay
+exponent exceeds the fast root of that speed. The argument of
+Lemma~\ref{lem:slide} applies, with Lemma~\ref{lem:end} on the
+left to handle the identical upper limits. More explicitly, fix a
+left half-line on which the slower wave is close to its upper limit.
+Put the constructed wave below it on the complementary half-line
+by translation and the tail estimates. On sliding back, comparison
+on the left and the strict tail inequality on the right force a
+finite contact, which is impossible.
+
+For $\lam=1$ the family yields $s_*=2$, and for $\lam>1$ nearby it
+yields $s_*>2$ at the same $\alpha$. By continuity in $\lam$ and
+Proposition~\ref{prop:theta}, $m(1)=\theta(\alpha)$. Define
+$d_*(\tau)$ to be the value of $\dr$ at $\lam=1$.
+Since~\eqref{eq:dr} is strictly increasing in $m$, we have proved
+\begin{equation}\label{eq:H}
+ \HH(y,\delta)=\delta+y^2-y d_*(\tau),\qquad
+ \PP\ \Longleftrightarrow\ \HH>0,\qquad
+ \LL\ \Longleftrightarrow\ \HH\le0 .
+\end{equation}
+
+\subsection{Transversality in the decay parameter}
+\begin{lemma}\label{lem:trans}
+At every fixed $0<\tau<2/3$, the constructed family satisfies
+$\partial_\lam m(1)>0$.
+\end{lemma}
+\begin{proof}
+The derivative is nonnegative by the minimum-speed property for
+$\lam>1$. Suppose it is zero. Write $P_\lam=(u_\lam,w_\lam)$ for the
+wave, $P=P_1$, $H=-\partial_\lam P_\lam|_1$ and $Z_0=-P'\gg0$.
+Since $s'(1)=0$, both $H$ and $Z_0$ solve
+\begin{equation}\label{eq:var}
+ X''+2X'+Df(P)X=0 .
+\end{equation}
+Local parameter differentiation is justified by the integral
+formulas and by smooth dependence for the profile ODE on compact
+intervals. In fact
+\[
+ \lam\xi=\int_Y^{1/2}\frac{\dd t}{t(1-t)Q_1(t)} .
+\]
+The bounds on $Q_1$ and $\partial_\lam Q_1=O(Y)$ give
+$\partial_\lam Y=O((1-Y)(1+|\xi|))$ on the left and
+$-\partial_\lam Y/Y=\xi+O(1)$ on the right at $\lam=1$.
+Also $\VV_Y$ is bounded because $(\phi Z)_Y=(1-2Y)Z+\dot Z$.
+Thus $H$ is bounded and tends to zero on the left, using that the
+upper equilibrium has zero parameter derivative when $m'(1)=0$.
+For some $a_1>0$,
+\[
+ u=a_1\ee^{-\xi}+O(\ee^{-2\xi}),\qquad
+ (Z_0)_1\sim a_1\ee^{-\xi},\qquad H_1=a_1(\xi+O(1))\ee^{-\xi}.
+\]
+For either solution in~\eqref{eq:var},
+\[
+ (-\partial_\xi^2-2\partial_\xi+\alpha)X_2
+ =[m(1+\alpha)-\sigma w]X_1-\sigma u X_2 .
+\]
+The characteristic roots are $-1\pm\sqrt{1+\alpha}$.
+Convolution with the bounded inverse first gives decay of $X_2$,
+then
+$(Z_0)_2\sim ma_1\ee^{-\xi}$ and
+$H_2=ma_1(\xi+O(1))\ee^{-\xi}$.
+Indeed, after multiplying the equation by $\ee^\xi$ the inverse
+kernel is $\ee^{-\sqrt{1+\alpha}|x|}/(2\sqrt{1+\alpha})$ of mass
+$1/(1+\alpha)$, and the term $\ee^\xi u X_2$ tends to zero.
+
+Both ratios $H_i/(Z_0)_i$ therefore tend to positive infinity.
+Choose $-L$ so far left that $Df(P)e_{B_+}\ll0$ on $\xi\le-L$,
+using the normalized upper equilibrium. Let $k$ be the common
+minimum over the two ratios and $\xi\ge-L$. It is attained.
+The inequality $H-kZ_0\ge0$ extends to $\xi\le-L$ by the weighted
+minimum principle for~\eqref{eq:var}, dividing each component by
+the corresponding entry of $e_{B_+}$. The strong maximum principle
+at a contact forces $H=kZ_0$ on $\R$, contradicting the two right
+tails.
+\end{proof}
+
+
+
+% ---- geometry ----
+\section{Geometry of the two later transitions}\label{sec:geom}
+
+\subsection{Explicit control of the critical curve}
+The next estimate is uniform in $\sigma$. In the sector of
+Lemma~\ref{lem:analytic}, for $\lam=1$,
+\begin{equation}\label{eq:dexp}
+ \left|d_*(\tau)-1/\sqrt2-\frac{21}{20}DL_*\tau\right|
+   <0.025|\tau|^2 .
+\end{equation}
+To verify it, set $\eta_0=\sqrt2 D\ell$. The square-root difference
+formula gives $|\eta-\eta_0|\le0.0042|\tau|^2$. In~\eqref{eq:R}
+use $P=1+(T_1-\eta)Y/(1+\eta Y)$ and the first two moments
+$1/5,1/15$ under $4(1-Y)^3$. We obtain
+\[
+ \frac{|T_1-2-1.4\eta_0|}{|\tau|^2}
+ \le1.4(0.0042)+0.096(0.276)/5+0.096^2(2.18)/15+0.0249<0.0375 .
+\]
+On $|T_1-2|\le0.18$ the modulus of the second derivative of
+$\sqrt{T_1}-1/\sqrt{T_1}$ is bounded by
+$5.18/(4\cdot1.82^{5/2})$. Taylor's formula now gives~\eqref{eq:dexp}.
+For real $0<\tau\le2/3$, apply Cauchy's estimates to the remainder
+on circles centered at $\tau$ with radii tending to $\tau/2$ from
+below. This gives
+\begin{equation}\label{eq:dbounds}
+ 1/\sqrt2<d_*<0.765,\qquad |d_*'|<0.143,\qquad |d_*''|\le0.45 .
+\end{equation}
+
+\subsection{Strict convexity and the transition count}
+Put $\beta_1=\tau/y$. Under the restrictions in~\eqref{eq:tau}
+we have
+\[
+ \tau_y=\beta_1(1+2By^2)<1.382,\qquad
+ \tau_{yy}=\beta_1(6By+8B^2y^3)<0.293,\qquad
+ 0<\tau_\delta\le B\tau .
+\]
+Thus~\eqref{eq:H} and~\eqref{eq:dbounds} give
+\[
+ |\HH_{yy}-2|\le2|d_*'|\tau_y
+       +y(|d_*''|\tau_y^2+|d_*'|\tau_{yy})<1,\qquad
+ \HH_\delta>0.996 .
+\]
+At $y=0$ the continuous extension satisfies $\HH=\delta$ and
+$\HH_y=-1/\sqrt2$, while
+$\HH_y(1/2)>1-0.765-0.143(1.382)/2>0$.
+The unique minimum in $0<y<1/2$ increases strictly with $\delta$.
+It is negative for $\delta=0$ and at least $1/6-0.765^2/4>0$
+for $\delta=1/6$. Its unique zero defines $\dc$ and the minimizer
+there is denoted $y_{\rm c}$. The implicit function theorem applies
+because $\HH_\delta,\HH_{yy}>0$ at the zero.
+
+As $p$ increases, $z$ decreases. After the initial transition
+of Lemma~\ref{lem:bridge}, the interval of Lemma~\ref{lem:transfer}
+permits only a change from $\PP$ to $\LL$. From $y=1/2$ to the
+minimizer, $\HH$ decreases strictly along the path, then increases
+strictly to its endpoint value $\delta$. If the minimum is negative,
+there is exactly one change to $\LL$, either before reaching $y=1/2$
+or on the decreasing part of $\HH$, and exactly one further change
+to $\PP$ if $\delta>0$. Equality at the joining point $y=1/2$
+is included by closedness and the sign of $\HH_y(1/2)$. If the
+minimum is zero there is just one isolated equality after the initial
+change, and if it is positive there is none. This proves the count
+in Theorem~\ref{th:selection}.
+
+To bound $\dc$, use $DL_*\tau=jy$ and
+$\rho\le j\le\rho/(1-1.5\rho)$. At $y_0=1/(2\sqrt2)$,
+$\tau<0.472$ and~\eqref{eq:dexp} gives
+$d_*-1/\sqrt2>0.80\rho y_0$. On the whole interval it gives
+$d_*-1/\sqrt2<1.58\rho y$. Evaluate $\HH$ at $y_0$ for the lower
+bound on $\dc$ and minimize the resulting quadratic lower bound
+on $\HH$ for the upper bound. Further,
+$j=\rho+O(\rho^2)$ and $\tau=O(\rho)$, so uniformly
+\[
+ \HH=\delta+(1-1.05\rho)y^2-y/\sqrt2+O(\rho^2).
+\]
+Minimization proves~\eqref{eq:dcbounds}.
+
+\subsection{Width and order of contact}
+Subscripts $\rm c$ on derivatives denote evaluation at
+$(y_{\rm c},\dc)$. Near that point a Taylor expansion of $\HH=0$
+gives the two roots
+\begin{equation}\label{eq:split}
+ y_\pm=y_{\rm c}\pm
+ \sqrt{\frac{2\HH_{\delta,{\rm c}}}{\HH_{yy,{\rm c}}}}\,
+       \sqrt{\dc-\delta}+O(\dc-\delta).
+\end{equation}
+For instance, substitute $y=y_{\rm c}+v\sqrt{\dc-\delta}$, divide
+by $\dc-\delta$ and apply the implicit function theorem at the two
+simple limiting zeros in $v$. The length of the second $\LL$ interval
+is $h(y_+^2-y_-^2)/\sigma$, giving the claimed square-root law.
+
+By Lemma~\ref{lem:trans} and~\eqref{eq:dr} the family can locally
+be inverted to give
+$\lam-1=B_2(\dr-d_*)=B_2\HH/y$ for a smooth strictly positive factor
+$B_2$. On the side $\lam>1$ the constructed wave has minimum speed,
+whereas on the other side~\eqref{eq:H} applies. Consequently
+\begin{equation}\label{eq:localspeed}
+ c_*-2\sqrt r=\sqrt r\,\frac{[\max\{\lam-1,0\}]^2}{\lam}.
+\end{equation}
+At $\delta=\dc$ we have
+$\HH=\tfrac12\HH_{yy,{\rm c}}(y-y_{\rm c})^2+o((y-y_{\rm c})^2)$.
+Using $p=p_0-hy^2/\sigma$ gives~\eqref{eq:quartic} with
+\[
+ K_{\rm c}=\sqrt{r(p_{\rm c})}
+  \left(\frac{B_{2,{\rm c}}\HH_{yy,{\rm c}}}{2y_{\rm c}}\right)^2
+  \left(\frac{\sigma}{2hy_{\rm c}}\right)^4>0 .
+\]
+The continuity and quantitative decrease in
+Theorem~\ref{th:selection} are proved in
+Propositions~\ref{prop:complete} and~\ref{prop:analytic}.
+
+\begin{corollary}[Size of the three-transition region]\label{cor:width}
+Fix $\sigma$ and let $h$ satisfy~\eqref{eq:small}. Along this range
+$0.0225<\mathrm d\dc/\mathrm d\rho<0.43$. Define
+\[
+ a_0=h-\frac{h^2}{q(\sigma+h)},\qquad
+ a_{\rm c}=a_0-\frac{h^2\dc}{q(\sigma+h)} .
+\]
+Within the backward-bifurcation range $0<a<a_0$, precisely
+$a_{\rm c}<a<a_0$ gives three transitions. Its width and its relative
+width increase with $h$, and $(a_0-a_{\rm c})/a_0<0.01$.
+\end{corollary}
+\begin{proof}
+Divide the remainder in~\eqref{eq:dexp} by $0.025\tau^2$ to obtain
+a holomorphic function $g$ with $|g|<1$. Schwarz--Pick on the disk
+of radius $\tau/2$ gives $|\tau g'|\le2(1-|g|^2)$, hence
+$|2g+\tau g'|\le5/2$ for real $0<\tau<2/3$. Thus
+\[
+ |d_*'-(21/20)DL_*|\le0.0625\tau,\qquad
+ 0.18DL_*<d_*'<1.92DL_*,\qquad d_*'<0.109 .
+\]
+At the minimum, $2y_{\rm c}=d_*+y_{\rm c}d_*'\tau_y$ gives
+$1/(2\sqrt2)<y_{\rm c}<0.421$. At fixed $y,\delta$,
+\[
+ 1<\frac{h\tau_h}{\tau}
+  =1+B\left(\frac{(1+\delta)\sigma^2}{(\sigma+h)^2}+y^2\right)
+  <1+1.5B .
+\]
+Since $\HH_y=0$, we have
+$\mathrm d\dc/\mathrm d\rho=y_{\rm c}d_*'h\tau_h/(\rho\HH_\delta)$.
+The bounds follow from $DL_*\tau=jy_{\rm c}$,
+$0.996<\HH_\delta<1$ and $\rho\le j\le\rho/(1-1.5\rho)$.
+The last claims follow from~\eqref{eq:invert} and
+$(a_0-a_{\rm c})/a_0=\dc/R$, with $R$ decreasing, $R\ge15$ and
+$\rho\le0.075$.
+\end{proof}
+
+
+% ---- bistable ----
+\section{Bistable fronts and reversal}\label{sec:bistable}
+We drop~\eqref{eq:small} and take $0<h<q$, $0<\delta<R$.
+On $p_0<p<\pN$, $r<0$ and the reaction at zero has eigenvalues
+$r,-A$. At an endemic root $v$ the trace is negative and the
+determinant is $-vQ'(v)$. Hence $0$ and $B_+$ are stable, whereas
+$B_-$ has a simple positive principal eigenvalue with strictly
+positive left and right eigenvectors.
+
+Fang and Zhao~\cite{FZ} give a general framework for bistable
+waves in monotone semiflows. We give a direct construction here
+because the endpoint limits also require uniform bounds on the
+speeds and an explicit exclusion of splitting at $B_-$.
+
+\subsection{Construction on finite intervals}
+\begin{proposition}\label{prop:bist}
+For $p_0<p<\pN$ there is a front. It is strictly decreasing in
+$(U,W)$, and both its speed and its profile up to translation are
+unique. The speed $c_{\rm b}$ is continuous in all interior parameters
+and strictly decreasing in $p$.
+\end{proposition}
+\begin{proof}
+\emph{Finite intervals.}
+On $[-n,n]$ solve
+\[
+ P''+cP'+F_p(P)=0,\qquad P(-n)=B_+,\qquad P(n)=0 .
+\]
+For large $K$, the map $P\mapsto KP+F_p(P)$ is order preserving on
+the rectangle. Iterate $(-\partial_\xi^2-c\partial_\xi+K)P_{\rm new}
+=KP+F_p(P)$ from zero, using the prescribed endpoint data at each
+step. Scalar comparison makes the iterates increasing and bounded by
+$B_+$. The linear equations give compactness in $C^1$ up to the
+endpoints and a classical limiting solution. The first scalar
+equation and then the coupled equations show that the profile is
+strictly between its endpoints in the interior.
+
+Compare any two such solutions on their interval of overlap after
+translating one to the left. For a short overlap the unshifted
+solution is strictly larger by the endpoint values. As the shift
+decreases to zero, the inequalities at the ends remain strict for
+every positive shift. Interior contact would force equality by the
+strong maximum principle. Interchange the solutions at zero shift
+to get uniqueness. Comparing a profile with itself gives monotonicity
+and the derivative equations give strict negativity of both
+derivatives. Compactness and uniqueness give continuity in $c$ and
+the interior parameters.
+
+\emph{Choice of speed.}
+Let $X$ denote the sum of the two components. There is a constant
+$K_1$ independent of $n,c$ such that $X''+cX'+K_1X\ge0$, since
+$F_p(0)=0$. If $c>2\sqrt{K_1}$, the maximum principle for
+$\ee^{c\xi/2}X$ gives $X(0)\le\ee^{-cn/2}X(-n)$. Apply the same
+argument for negative $c$ to $B_+-P(-\xi)$, increasing $K_1$ if
+necessary. By continuity there is a choice $c_n$ for which
+$U_n(0)=(E+F)/2$. These speeds stay bounded as $n\to\infty$.
+Passing to a subsequence gives convergence of speeds and local
+$C^2$ convergence of profiles. The argument also shows that the
+limiting speed has modulus at most $2\sqrt{K_1}$, with $K_1$
+uniform on compact parameter sets up to either end of the bistable
+interval.
+
+\emph{Exclusion of splitting.}
+The limit starts at $B_+$. If it ends at $B_-$, let $l\gg0$ be a
+left principal eigenvector at $B_-$ with eigenvalue $\nu>0$.
+Then $X=l\cdot(P-B_-)>0$ satisfies on the right
+\[
+ X''+cX'+(\nu+o(1))X=0,\qquad X'\le0 .
+\]
+Indeed $|P-B_-|=O(X)$ by order. For $c\le0$ this would give
+$X''<0$ on the tail, so $c>0$. Translate the finite-interval
+profiles again, now setting the level $U_n=F/2$ at zero. The new
+centers go to $+\infty$. The new limit exists at least on the left
+half-line. Derivatives remain bounded up to the new origin by
+integrating from a point of bounded derivative in a unit interval
+to its left. The new left limit must be $B_-$, since this part of
+the profile stays below the former phase level and above $F/2$ in
+the first component. Reflect and subtract from $B_-$.
+The same projection gives $-c>0$, a contradiction. This argument
+requires no limit on the length of the remaining right interval.
+Thus the original limit is a front to zero.
+
+\emph{Uniqueness.}
+First, every physical front has values strictly between the two
+endpoints, by the reduction and the strong maximum principle.
+Slide a translate of a front from the left below the original
+front. For all large left shifts the ordering follows by comparing
+on a compact interval and applying Lemma~\ref{lem:end} on both
+tails. On the left the upper profile is close to $B_+$, and on
+the right the lower one is close to zero. For a bounded range of
+shifts the tails can be chosen uniformly. A first contact at a
+nonzero shift would force a nonconstant periodic front, impossible
+by the endpoint limits. This proves monotonicity and then strict
+decrease. If two speeds differ, put the faster front below the slower
+one in the same way. At the slower speed its residuals are strictly
+positive. Sliding it right must eventually violate the order, so
+there is a finite first contact, a contradiction. At equal speeds
+the same proof gives equality after a translation.
+
+\emph{Parameter dependence.}
+Lemma~\ref{lem:strict} applies to any two rates in the bistable
+interval, giving strict decrease in $p$.
+For a convergent sequence of interior parameters, the uniform bound
+on speeds and the two normalizations just used in the compactness
+argument exclude splitting. Every limiting speed is the unique
+speed at the limiting parameters. This proves continuity.
+\end{proof}
+
+\subsection{Two signs}
+We use the following variables in the rest of the paper.
+\begin{equation}\label{eq:j}
+ j=r-U+W,\qquad k=1+\sigma,\qquad G(v)=A+kv .
+\end{equation}
+Here $j$ is a function of position, distinct from the parameter
+abbreviation in~\eqref{eq:z}. Equation~\eqref{eq:uw} gives
+\begin{equation}\label{eq:uj}
+ U''+cU'=-Uj,\qquad j''+cj'=G(U)j-Q(U).
+\end{equation}
+
+\begin{lemma}\label{lem:testb}
+If
+\begin{equation}\label{eq:pos}
+ \frac{2F}{E}+k\frac{F}{A}+\frac{13\sigma}{12}(F/A)^2\le1 ,
+\end{equation}
+then $c_{\rm b}>0$. Near $\pN$ the speed is negative.
+\end{lemma}
+\begin{proof}
+Set $d_0=-r=\sigma EF/A$ and take a test profile given by
+\[
+ y'=-\sqrt{d_0}\,y(1-y),\quad U=Ey,\quad
+ j=-d_0(1-y)(1-2y),\quad W=U+d_0+j .
+\]
+It has the correct endpoints and $W_y\ge E-d_0>0$ by~\eqref{eq:pos}.
+At speed zero the first residual vanishes, and the second divided
+by $y(1-y)$ is
+\[
+ \sigma E^2-2Ad_0+kEd_0(1-2y)+d_0^2(3-14y+12y^2).
+\]
+The last two polynomial factors have minima $-1$ and $-13/12$ at
+different points, so the residual is strictly positive. If
+$c_{\rm b}\le0$, the first residual is nonnegative and the second
+strictly positive at the true speed. Sliding from below with
+Lemma~\ref{lem:end} yields a contradiction.
+
+As $p\uparrow\pN$ the bounded decreasing speeds have a finite limit.
+Centering the profiles at $U=E/2$ gives a limiting front from the
+double-root equilibrium to zero, as there is no other equilibrium.
+Now $Q(v)=-\sigma(v-E)^2$. By~\eqref{eq:uj} and the endpoint
+values $0,r$ of $j$, we have $j<0$ in the interior. A nonnegative
+limiting speed would imply $U''>0$ throughout, incompatible with
+$U'(-\infty)=0$ and decrease.
+\end{proof}
+
+Since $F\to0$ as $p\downarrow p_0$, the positive test applies
+just to the right of $p_0$. Proposition~\ref{prop:bist} and
+Lemma~\ref{lem:testb} prove existence and uniqueness of $\pM$.
+It is continuous in the interior parameters, by bracketing the
+zero between two nearby rates at which the signs are strict.
+
+
+% ---- join ----
+\section{Speeds at the two degenerate endpoints}\label{sec:join}
+\subsection{Matching the speeds at zero linear growth}
+The two speed constructions meet at a nonhyperbolic equilibrium.
+We prove the matching directly, without assuming smooth dependence
+of a wave on $p$ across this point.
+
+\begin{proposition}\label{prop:join}
+Suppose $0<\delta<R$. At $p=p_0$ the set of front speeds is
+$[c_0,\infty)$, where $c_0>0$ is the common limit in~\eqref{eq:join}.
+A decreasing front at $c_0$ has
+\[
+ -U'/U\longrightarrow c_0,\qquad W/U\longrightarrow C/A_0,\qquad
+ -W'/W\longrightarrow c_0
+ \quad\text{as }\xi\to+\infty ,
+\]
+with $C$ evaluated at $p_0$.
+\end{proposition}
+\begin{proof}
+Let $c_0=\lim_{p\downarrow p_0}c_{\rm b}(p)$. It is positive by
+Lemma~\ref{lem:testb}, monotonicity and boundedness. The larger
+endemic root tends to $E_0=h\delta/\sigma>0$ and the smaller to
+zero. Translate to $U(0)=E/2$. Any limiting profile at $p_0$
+connects $(E_0,E_0)$ to zero, by compactness and the absence of
+other equilibria. Denote such a profile by $P_0=(U_0,W_0)$.
+
+\emph{A uniform right-tail bound.}
+For the bistable waves write $H=-U'/U$ so that
+$H'=H^2-c_{\rm b}H+j$. Fix $d=c_0/2$. On a sufficiently far
+right half-line the derivative at $H=d$ is strictly negative,
+uniformly along the converging subsequence. Indeed $j\le W$,
+$W$ decreases, and $W$ at the finite starting point can be made
+arbitrarily small by local convergence. If $H\le d$ anywhere on
+this half-line it would remain below $d$. For each fixed bistable
+profile $j\to r<0$, so eventually $H'\le r/2<0$ throughout
+$0\le H\le d$, an impossibility. Hence $-U_0'/U_0\ge d$ on the
+same half-line. In the limiting Riccati equation $j\to0$.
+Above $c_0+\epsilon$ the derivative forces blow-up far to the
+right, while on $[d,c_0-\epsilon]$ it is uniformly negative.
+This proves $-U_0'/U_0\to c_0$.
+
+Let $K$ be the positive Green function on the line for
+$-\partial_\xi^2-c_0\partial_\xi+A_0$. It is a multiple of
+$\ee^{\lambda_-x}$ on $x>0$ and of $\ee^{\lambda_+x}$ on $x<0$,
+where $\lambda_\pm=(-c_0\pm\sqrt{c_0^2+4A_0})/2$. We have
+$W_0=K*[(C-\sigma W_0)U_0]$. For fixed $x$,
+$U_0(\xi-x)/U_0(\xi)\to\ee^{c_0x}$. For $x\le0$ the ratio is
+at most one, and for $x>0$ it is bounded by a constant times
+$\ee^{(c_0+\epsilon)x}$ by the logarithmic derivative limit and
+boundedness on the left. Choose $c_0+\epsilon<-\lambda_-$.
+Dominated convergence for $K$ and $K'$ now yields
+$W_0/U_0\to C/A_0$ and $W_0'/U_0\to-c_0 C/A_0$,
+since $\int_{\R}K(x)\ee^{c_0x}\dd x=1/A_0$.
+
+\emph{Minimality at $p_0$.}
+Any physical connecting profile at $p_0$ has $j>0$ by
+\eqref{eq:uj}, because $Q(U)=\sigma U(E_0-U)>0$ in the interior
+and $j$ vanishes at both ends. Thus $(\ee^{c\xi}U')'<0$ and
+$c\le0$ is impossible by the limit at $+\infty$. If $0<c<c_0$,
+its Riccati equation gives $\limsup(-U'/U)\le c$ by the blow-up
+argument. Moreover $W\ge\kappa U$ for sufficiently small
+$\kappa>0$ by the same negative-minimum test as in
+Lemma~\ref{lem:slide}. Thus both its components dominate the tail
+of $P_0$ by factors tending to infinity. The residuals of $P_0$
+at speed $c$ are strictly positive. Sliding $P_0$ from below,
+with Lemma~\ref{lem:end} on the left, excludes this slower wave.
+
+\emph{Approach from the monostable side.}
+By Lemma~\ref{lem:strict} the left limit of $c_*$ exists. A centered
+limit of minimum-speed profiles at $p_0$ is a connecting profile
+as before, so this limit is at least $c_0$. For the opposite bound
+fix $\epsilon>0$. At $p_0$ and speed $c_0+\epsilon$ the residual
+of $P_0$ is $\epsilon P_0'\ll0$. On a right half-line it is at
+most $-\epsilon c_0 P_0/2$ componentwise. Since the perturbation
+of the reaction there is $O(|p-p_0|)U_0$ and $W_0/U_0$ tends to a
+positive limit, this bound leaves a strict margin for $p$ close
+to $p_0$.
+
+On the left choose $e\gg0$ with $DF_{p_0}(E_0,E_0)e\ll0$ and
+a smooth cutoff $\zeta$ equal to one far to the left and zero
+before the right half-line. Take its constant-one region entirely
+within the stable neighborhood. Replace $P_0$ by $P_0+\eta\zeta e$.
+At $p_0$, for small fixed $\eta>0$, the new residual is bounded
+above by a strictly negative vector on the constant-one region
+by the directional derivative. On the intervening compact interval
+$\epsilon P_0'\ll0$ absorbs the $O(\eta)$ change. All inequalities
+persist for $p<p_0$ close enough. This is an upper solution covering
+small left-hand data for~\eqref{eq:uw}. Consequently
+$\lim_{p\uparrow p_0}c_*(p)\le c_0+\epsilon$. Letting
+$\epsilon\downarrow0$ proves~\eqref{eq:join}. Finally for any
+fixed $c>c_0$ take centered waves of speed $c$ with $p\uparrow p_0$
+to obtain a front at that speed.
+\end{proof}
+
+
+% ---- endpoints ----
+\subsection{The other endpoint and continuity of the selected speed}
+\begin{proposition}\label{prop:complete}
+On $0<p<p_0$ the minimum speed is continuous. For $\delta>0$
+let $c_N=\lim_{p\uparrow\pN}c_{\rm b}(p)$. At $p=\pN$ the front
+speeds form exactly $(-\infty,c_N]$, with $c_N<0$. For $p>\pN$
+there is no positive endemic equilibrium. If $\delta\le0$, the
+minimum speed tends to zero as $p\uparrow p_0$ and no positive
+endemic equilibrium exists for $p\ge p_0$.
+\end{proposition}
+\begin{proof}
+\emph{Continuity in the monostable range.}
+Centered compactness of minimum-speed profiles gives lower
+semicontinuity, since the limiting profile still connects the only
+two equilibria. For upper semicontinuity take a minimum-speed
+profile at the given $p$. On its right tail $H=-U'/U$ is bounded
+below by a positive constant. Indeed $H'=H^2-c_*H+j$ with
+$j\to r>0$, so the derivative is uniformly positive whenever
+$0\le H$ is sufficiently small. Also $W\le k_1 U$ for any $k_1>\max\{1,m\}$. Indeed at $w=k_1u$
+the normalized difference $f_2-k_1f_1$ is
+$(1+\alpha)(m-k_1)u-k_1(\sigma+k_1-1)u^2<0$ for $u>0$, so the
+upper comparison in~\eqref{eq:cone} still applies. For
+$\mathcal L=-\partial_\xi^2-c_*\partial_\xi+A+\sigma U$ we have
+\[
+ \mathcal L(-W')=(C-\sigma W)(-U')\ge\epsilon_1 U,\qquad
+ \mathcal L U=(j+A+\sigma U)U
+\]
+on a right half-line for some $\epsilon_1>0$. Comparison with a
+small multiple of $U$ gives $-W'\ge\epsilon_2 U$ there.
+Increasing the speed by any $\epsilon>0$ therefore absorbs a small
+change of parameters on this half-line. At the stable upper
+equilibrium use the same constant-vector perturbation with a cutoff
+as in Proposition~\ref{prop:join}. This gives upper semicontinuity
+by the spreading property. When $\delta\le0$, the limit
+$m(p_0)=1+\delta d$ is at most one. If it is one,
+$m-1=O(p_0-p)$ and $\alpha=O((p_0-p)^{-1})$, so
+\eqref{eq:testL} applies whenever $m>1$ close to $p_0$.
+Thus $c_*=2\sqrt r$ near $p_0$ in either case. The assertions
+on absence of positive equilibria follow from~\eqref{eq:Q}.
+
+\emph{The limiting wave at the saddle-node.}
+Let $\delta>0$. Lemma~\ref{lem:testb} constructs a limiting wave
+of speed $c_N<0$ at the double root. Reverse space and complement
+the profile. More precisely, for $p$ just below or equal to $\pN$
+set
+\[
+ X(\xi)=B_+-P(-\xi),\qquad s=-c,\qquad
+ g_p(X)=-F_p(B_+-X).
+\]
+Then $X''+sX'+g_p(X)=0$, with limits $B_+,0$.
+The Jacobian $Dg_p(0)=DF_p(B_+)$ is irreducible and cooperative.
+Its principal eigenvalue $-\lambda_p$ is negative below $\pN$
+and zero at $\pN$. Its other eigenvalue stays strictly negative.
+Normalize the positive left principal eigenvector $l_p$ to have
+sum one. Its entries stay bounded away from zero. For the
+decreasing reversed waves the function $v=l_p\cdot X$ satisfies
+\begin{equation}\label{eq:projection}
+ v''+sv'+[-\lambda_p+O(v)]v=0
+\end{equation}
+uniformly, since $|X|=O(v)$. Put $s_N=-c_N$.
+For the limiting reversed wave $X_N$ the logarithmic derivative
+$-v'/v$ tends to $s_N$. To see this, use the barrier $s_N/2$
+in the Riccati equation for~\eqref{eq:projection}. On a common
+right half-line the derivative is strictly negative at the barrier
+by monotonicity and convergence of the centered waves. Below the
+barrier it is eventually bounded above by $-\lambda_p/2$ for each
+$p<\pN$. Hence the barrier survives in the limit, and the limiting
+equation forces convergence to $s_N$ just as at $p_0$.
+
+In fact $-(X_N)_i'/(X_N)_i\to s_N$ for both components.
+Projecting onto the other left eigenvector yields a bounded scalar
+function $z$ satisfying $z''+s_Nz'-\Lambda z=O(v^2)$ with
+$\Lambda>0$. For small $\epsilon>0$, the logarithmic derivative
+bound gives $v=O(\ee^{-(s_N-\epsilon)\xi})$ and
+$1/v=O(\ee^{(s_N+\epsilon)\xi})$ on the right. Choose $\epsilon$
+so that both $2(s_N-\epsilon)$ and
+$(s_N+\sqrt{s_N^2+4\Lambda})/2$ exceed $s_N+\epsilon$.
+The scalar Green function and its derivative then give
+$z,z'=o(v)$. Decomposition along the two eigenvectors proves the
+claim since the right principal eigenvector is strictly positive.
+
+\emph{Exclusion of smaller reversed speeds.}
+For any reversed front at $\pN$ of speed $s<s_N$, even without
+monotonicity,~\eqref{eq:projection} gives
+$\limsup(-v'/v)\le\max\{s,0\}$ by the Riccati blow-up test.
+On a right half-line, for sufficiently large $M$ and small $a>0$,
+\[
+ (-\partial_\xi^2-s\partial_\xi+M)X_i
+       =(g_{\pN})_i(X)+MX_i\ge a v .
+\]
+This follows from strict positivity of both off-diagonal derivatives
+at zero. The same operator applied to $v$ is $(M+O(v))v$, so
+comparison gives $X_i\ge a_1v$ for some $a_1>0$ there. Thus $X_N$
+has a strictly faster tail in both components. Its residuals at
+speed $s$ are strictly positive. Sliding it from below as in
+Lemma~\ref{lem:slide}, with comparison at the stable left endpoint,
+gives a contradiction. Lemma~\ref{lem:end} applies to the reflected
+system because its cross derivatives still depend only on the
+touching component.
+
+\emph{Realization of larger reversed speeds.}
+Fix $s>s_N$. Perturb the reversed reaction at $\pN$ by adding
+$\varepsilon X_i\zeta_i(X_i)$ to component $i$, where each smooth
+$0\le\zeta_i\le1$ equals one near zero and vanishes outside a small
+neighborhood of zero. The principal eigenvalue at zero becomes
+$\varepsilon>0$. There are no additional equilibria. Indeed any
+equilibrium of the perturbed problem gives $F_{\pN}(P)\ge0$
+for $P=B_+-X$. If $0<U<E$, its first component implies $j\ge0$,
+whereas its second equals $Q(U)-(A+\sigma U)j<0$. The edges
+$U=0,E$ force $P=0,B_+$, respectively, within the rectangle.
+Choose the supports small enough that each added term evaluated
+on $X_N$ vanishes except where $-(X_N)_i'/(X_N)_i>s_N/2$.
+Then $X_N$ is an upper solution at speed $s$ for small
+$\varepsilon$, by the extra drift $(s-s_N)X_N'$.
+The spreading theorem~\cite[Theorem~4.2]{LWL} applies to this
+cooperative perturbation, so it admits a decreasing front at
+speed $s$. Center at $X_1=E/2$ and pass to $\varepsilon\downarrow0$.
+The limit connects the two endpoints. Reversing again proves the
+assertion at $\pN$.
+\end{proof}
+
+
+% ---- analytic ----
+\subsection{A slope bound and a simple reversal}
+\begin{proposition}\label{prop:analytic}
+For fixed $\sigma,h,a$ let $c_{\rm sel}=c_*$ for $0<p<p_0$.
+When $\delta>0$ extend it by $c_0$ at $p_0$, $c_{\rm b}$ for
+$p_0<p<\pN$ and $c_N$ at $\pN$. There is a constant $\zeta>0$
+such that for any two rates in this domain,
+\begin{equation}\label{eq:slope}
+ c_{\rm sel}(p_1)-c_{\rm sel}(p_2)\ge\zeta(p_2-p_1)
+ \qquad(p_1<p_2).
+\end{equation}
+In the open bistable region $c_{\rm b}$ is real analytic in
+$(\sigma,h,a,p)$ and $\partial_p c_{\rm b}\le-\zeta<0$.
+In particular $\pM$ is real analytic in $(\sigma,h,a)$
+for $0<\delta<R$.
+\end{proposition}
+\begin{proof}
+In the monostable range $W\le E-r$ in~\eqref{eq:uw}, so
+$r-U+W\le E<b$ for the spreading solution. Heat kernel comparison
+gives $c_*\le2\sqrt b$. The construction in Section~\ref{sec:bistable}
+bounds the bistable speeds uniformly up to both endpoints.
+Apply Lemma~\ref{lem:strict} with a common bound $B$. Continuity
+at $p_0$ gives~\eqref{eq:slope} also when $p_2=p_0$.
+
+\emph{The linearized equation.}
+Fix an interior bistable front $P=(U,W)$ of speed $c$, centered at
+$U(0)=E/2$. Write $Y_0=C_0(\R,\R^2)$ for the continuous functions
+tending to zero at both ends and $X_0$ for those with two continuous
+derivatives also in $Y_0$, with the usual supremum norms.
+Put
+\[
+ L H=H''+cH'+DF_p(P)H,\qquad Z=-P'\gg0 .
+\]
+Then $Z\in X_0$ and $LZ=0$. If $H\in X_0$ satisfies $LH\le0$,
+it is a multiple of $Z$. Indeed take the minimum $k$ of $H_i/Z_i$
+over both components on a large compact interval. The inequality
+$H-kZ\ge0$ extends to both tails, using the weighted minimum principle
+with the two stable endpoint vectors as in Lemma~\ref{lem:end}.
+The strong maximum principle at the point of equality now gives
+$H=kZ$ since the system is irreducible at every finite point.
+Thus $\ker L$ is spanned by $Z$ and $Z$ is outside the range
+of $L$ (apply the same observation to $-H$ if $LH=Z$).
+
+\emph{Matching on two half-lines.}
+We detail the range argument in the indicated spaces. For the
+general connection with exponential dichotomies see
+Sandstede~\cite[Sections~3.2--3.3]{Sand}.
+For $g\in Y_0$ write $LH=g$ as
+$X'=\mathcal A(\xi)X+(0,g)$, $X=(H,H')$. Both limiting matrices $\mathcal A_\pm$
+have two eigenvalues in each open half-plane, counted with
+multiplicity. In fact for each negative eigenvalue $a_1$ of the
+endpoint reaction matrix the spatial roots solve
+$\lambda^2+c\lambda+a_1=0$. The reaction eigenvalues are real by
+cooperativity in two dimensions.
+
+On $[T,\infty)$ put $G=(\mathcal A-\mathcal A_+)X+(0,g)$. Let $\Pi_s,\Pi_u$ be the stable
+and unstable projections of $\mathcal A_+$. The decaying solutions are exactly
+\begin{align*}
+ X(\xi)={}&\ee^{\mathcal A_+(\xi-T)}v+
+ \int_T^\xi\ee^{\mathcal A_+(\xi-t)}\Pi_sG(t)\dd t
+ -\int_\xi^\infty\ee^{\mathcal A_+(\xi-t)}\Pi_uG(t)\dd t ,
+ \qquad v\in\operatorname{ran}\Pi_s .
+\end{align*}
+This is variation of constants with $\Pi_sX(T)=v$. The integrals
+map continuous functions vanishing at infinity into the same space.
+Their exponential kernel bounds and $\sup_{\xi\ge T}|\mathcal A-\mathcal A_+|\to0$
+make the equation a contraction in $X$ for large $T$. Thus the
+trace at zero, after solving back to zero, depends linearly and
+continuously on $v,g$. The left half-line has the same description
+with two free parameters. Matching at zero gives four linear
+equations for the four free coordinates. The homogeneous matching
+matrix has nullity one by the kernel calculation, so matching
+imposes at most one scalar condition on $g$. Matched solutions have
+$H''\in Y_0$ by the equation. Since $Z$ is outside the range, the
+range has codimension exactly one. It follows that
+\[
+ (H,\eta)\longmapsto (LH-\eta Z,H_1(0))
+ \quad\text{is an isomorphism }X_0\times\R\longrightarrow Y_0\times\R .
+\]
+
+\emph{Continuation.}
+Let $\Delta B_+$ denote the change in the upper equilibrium under
+a small parameter change. This vector depends analytically on the
+parameters by simplicity of the root. Use $P+\rho_1\Delta B_+$
+as reference profile, where $\rho_1$ is a smooth cutoff equal to
+one on the far left and zero on the far right.
+Add $H\in X_0$ to this reference profile and replace $c$ by $c+\eta$.
+The wave residual and the centering equation define a real analytic
+map into $Y_0\times\R$ since both limiting vectors are equilibria
+and the reaction is polynomial in the state. Its derivative in
+$(H,\eta)$ is the displayed isomorphism. The analytic implicit
+function theorem gives a unique local branch. The centered waves
+already constructed lie on it. Indeed their local convergence
+follows from Proposition~\ref{prop:bist} and uniqueness. Monotonicity
+and convergence of both endpoints make the convergence uniform on
+the line. Integration of the difference equation from a point in
+each unit interval where the corresponding derivative difference
+is small gives uniform convergence of first derivatives, and the
+equations then give it for second derivatives. This identifies the
+branch. Finally~\eqref{eq:slope} gives the strictly negative
+derivative, so the implicit function theorem at $c_{\rm b}=0$
+gives the assertion for $\pM$.
+\end{proof}
+
+
+% ---- area ----
+\section{A weighted area identity}\label{sec:area}
+At $p=\pM$ the first equation in~\eqref{eq:uj} is $U''=-Uj$.
+Discarding $j''$ in the second equation would lead to the scalar
+condition $\int_0^E vQ(v)/G(v)\dd v=0$. We determine the sign of
+this integral for the coupled system.
+
+\begin{theorem}[Area defect]\label{th:area}
+Let $v=U(\xi)$ along the stationary wave and $B(v)=U'(\xi)^2$.
+For $\psi(v)=v/(A+kv)$ we have
+\begin{equation}\label{eq:area}
+ \int_0^E\psi(v)Q(v)\dd v
+ =\int_0^E\left[K(v)\left(B'-\frac Bv\right)^2+M(v)B^2\right]\dd v>0,
+\end{equation}
+where a prime on $B$ denotes differentiation in $v$, and
+\[
+ K(v)=\frac{6A+kv}{8v(A+kv)^2},\qquad
+ M(v)=\frac{3A^3+10A^2kv+2Ak^2v^2+k^3v^3}{4v^3(A+kv)^4}.
+\]
+\end{theorem}
+\begin{proof}
+The function $B$ is single valued and $B'=2U''=-2vj$. In the
+area integral substitute $Q=Gj-j''$. Since $\psi G=v$, the $Gj$
+term is $\int_{\R}U'U''\dd\xi=0$. The remaining integral is
+$\int_{\R}\psi(U)U'j''\dd\xi$. Integrate twice by parts and use
+\[
+ (\psi(U)U')''=\psi''(U)(U')^3+3\psi'(U)U'U''+\psi(U)U''' .
+\]
+Multiply by $j=-U''/U$, use the derivatives of $(U')^4$ and
+$(U'')^2$ in the first and last terms, and change back to $v$.
+The result is
+\begin{equation}\label{eq:raw}
+ \int_0^E\left[\frac{5\psi'/v+\psi/v^2}{8}(B')^2
+       -\frac14\left(\frac{\psi''}v\right)' B^2\right]\dd v
+ =\int_0^E[K(B')^2-LB^2]\dd v,
+\end{equation}
+where $L=Ak(A+4kv)/[2v^2(A+kv)^4]$. Expanding the square under
+the integral gives
+\[
+ \int_0^E K(B'-B/v)^2\dd v
+   =\int_0^E[K(B')^2+(K'/v)B^2]\dd v .
+\]
+The identity $-K'/v-L=M$ proves~\eqref{eq:area}. Both coefficients
+are positive and $B>0$ in the interior.
+
+All integrations may first be made on compact subintervals. At the
+ends the profiles approach hyperbolic equilibria and their derivatives
+decay exponentially. At $v=0$, $B'=-2vj$ and bounded $j$ give
+$B=O(v^2)$. In particular both $KB^2/v$ and $(\psi''/v)B^2$
+vanish there, justifying the singular endpoint terms.
+\end{proof}
+
+The proof uses only~\eqref{eq:uj} at $c=0$, with $G$ positive affine
+and the indicated endpoint behavior. The quadratic form of $Q$ enters
+in the next step.
+
+\subsection{Scalar equal-area comparisons}
+Throughout the bistable interval set
+\begin{equation}\label{eq:g}
+ \begin{gathered}
+ f=F/E,\qquad \chi=kE/A,\qquad \nu_0=\sigma/k^2,\\
+ H_i(\chi)=\int_0^1\frac{y^{i+1}(1-y)}{1+\chi y}\dd y,\qquad
+ g(\chi)=H_1(\chi)/H_0(\chi).
+ \end{gathered}
+\end{equation}
+Thus $0<\nu_0\le1/4$. We use a subscript $M$ for evaluation at
+$\pM$. Since $Q(v)=\sigma(E-v)(v-F)$, the left side of
+\eqref{eq:area} equals $(\sigma E^4/A)H_0(\chi)[g(\chi)-f]$.
+In particular $\fM<g(\chi_M)$. The function $g$ is the mean of
+$y$ for weights $y(1-y)/(1+\chi y)$. Its derivative is the negative
+covariance of $y$ and $y/(1+\chi y)$ for the normalized weights.
+Hence $g$ decreases strictly from $1/2$ to $1/3$, and $|g'|\le1/4$.
+Also $\chi g$ increases strictly because $\chi H_1$ increases and
+$H_0$ decreases.
+
+As $p$ increases from $p_0$ to $\pN$, $E$ decreases and $F$ increases,
+so $f$ increases from zero to one and $\chi$ decreases. Moreover
+$\chi f=kh(p-p_0)/(\sigma E A)$ increases strictly. Thus the scalar
+equation $f=g(\chi)$, equivalently $\chi f=\chi g(\chi)$, defines
+a unique rate $\psc$. Treating $G$ as constant instead gives the
+cubic equal-area equation $f=1/2$, with unique solution $\pcu$.
+Their order is exactly~\eqref{eq:order}.
+
+There is also a global bound for the error in the equilibrium ratio.
+At $\pM$ we have $f<1/2$, hence $|Q|\le\sigma E^2/2$ on $[0,E]$.
+By the maximum principle $|j|\le\sigma E^2/(2A)$. In~\eqref{eq:raw}
+use $L\ge0$, $K\le3/(4Av)$ and $B'=-2vj$ to bound the area by
+$(3/A)\int_0^E vj^2\dd v\le3\sigma^2E^6/(8A^3)$. Since
+$H_0\ge1/[6(1+\chi)]$,
+\begin{equation}\label{eq:gerror}
+ 0<g(\chi_M)-\fM<\frac94(1+\chi_M)\nu_0\chi_M^2 .
+\end{equation}
+
+\subsection{Coordinates for the reversal rate}
+For later use set
+\begin{equation}\label{eq:xcoord}
+ C_0=\frac{\sigma A_0}{h}=\frac{\sigma(R-\delta)}{\sigma+h},
+ \quad x=\frac{\sigma(p-p_0)}h,\quad e_1=\frac{\sigma E}h,\quad
+ \Theta(p)=\frac{x}{T^2}.
+\end{equation}
+The sum and product of the roots give
+\begin{equation}\label{eq:ef}
+ x=fe_1^2,\qquad
+ e_1=\frac{2\delta}{1+f+\sqrt{(1+f)^2+4f\delta}},\qquad
+ \chi=\frac{k e_1}{C_0+x}.
+\end{equation}
+Write $p(f)=p_0+hx(f)/\sigma$. At fixed $\delta$,
+\begin{equation}\label{eq:xprime}
+ \frac{e_1'}{e_1}=-\frac{1+e_1}{1+f+2fe_1},\qquad
+ x'=\frac{(1-f)e_1^2}{1+f+2fe_1},\qquad
+ \frac{\dd\Theta}{\dd f}=\frac{(1-f)\Theta}{f(1+f+2fe_1)} .
+\end{equation}
+At the cubic rate $x=2(\delta-x)^2/9$. By~\eqref{eq:order} we obtain
+\begin{equation}\label{eq:cub}
+ x_M<\frac29(\delta-x_M)^2<\frac29\delta^2,\qquad
+ \TM<\Theta(\pcu)=\frac89
+ \left(\frac{1+\sqrt{1+\delta}}{1+\sqrt{1+8\delta/9}}\right)^2 .
+\end{equation}
+
+
+% ---- spacing ----
+\section{Sharp finite spacing bounds}\label{sec:spacing}
+
+\subsection{A test at eight ninths of the bistable interval}
+At $x=8T^2/9$ put $u=\sigma E/(hT)$ and $v=\sigma F/(hT)$.
+Then
+\begin{equation}\label{eq:Dfun}
+ uv=\frac89,\qquad u+v=z_0=2+T/9,\qquad
+ D(T):=u-2v=\frac{3\sqrt{z_0^2-32/9}-z_0}{2}.
+\end{equation}
+In particular $u>4/3$ and $v<2/3$. The function $D$ is increasing
+and strictly concave, with $D(0)=0$, $D'(0)=4/9$ and
+$D(3)=(3\sqrt{17}-7)/6>8/9$.
+
+Assume $R\ge15$. Write $H=\sigma A/h=C_0+8T^2/9$ at this test
+point. Since $h/\sigma=q/(R+\sigma)\le1/15$, for $0<T\le3$,
+\[
+ H\ge\frac{15}{16}(15-2T-T^2)+\frac{8T^2}{9}\ge8,\qquad
+ D(T)>\frac{8T}{27}.
+\]
+For $T\ge3$ use $H\ge8T^2/9$ and $D(T)>8/9$ instead. In both
+cases
+\[
+ \frac FA=\frac{Tv}{H}<\frac14,\qquad
+ \frac{1-2F/E}{F/A}=\frac{9H}{8T}D(T)>\frac83
+       >2+\frac{13}{48}> k+\frac{13\sigma F}{12A}.
+\]
+Lemma~\ref{lem:testb} gives positive speed at the test point,
+so $\TM>8/9$. Together with~\eqref{eq:cub} this gives a uniform
+two-sided bound whose width is $4\delta/81+O(\delta^2)$.
+
+\subsection{The last interval of pushed fronts}
+For every $0<\delta<R$, $m\to1+\delta d>1$ and
+$\theta(\alpha)\to1$ as $p\uparrow p_0$. Since small $p$ gives
+$\LL$ and the equality set is relatively closed, the last equality
+$p_b$ exists. Return now to~\eqref{eq:small} with
+$0<\delta\le1/6$. Use~\eqref{eq:z}--\eqref{eq:localtests}.
+For $0<z\le2\delta^2$,
+$N\ge\delta+(1-0.086)z$, and the square of this lower bound divided
+by $z$ is decreasing throughout the interval. Thus
+\[
+ \sqrt{2N^2/z}\ge1+2(1-0.086)\delta>1+1.8\delta .
+\]
+On the other hand $e<jz/64<0.001\delta$ and $jL/2<0.06\delta$.
+In particular $(1+e)(1+jL/2)<1+1.8\delta$. The strict pushed
+test~\eqref{eq:testP} holds throughout, including at $2\delta^2$,
+so $p_0-p_b>2h\delta^2/\sigma$. Combining with~\eqref{eq:cub}
+and the preceding test proves~\eqref{eq:chain}.
+
+For $0<\delta\le1/10$ take $z=2\delta^2/(1-6\delta)\le0.05$.
+Then $L=\delta(1-4\delta)/(1-6\delta)\le0.15$ and
+\[
+ \frac{2N^2}{z}\le\frac{(1-4\delta)^2}{1-6\delta}
+   =1-\frac{2\delta(1-8\delta)}{1-6\delta},\qquad
+ jL+9j^2L^2/4<\frac{2\delta(1-8\delta)}{1-6\delta}.
+\]
+The latter bound follows by dividing by $L$ and using $j<0.086$.
+Since $(1+\sigma)t/\sigma\le jL$ and $t^2/\sigma\le j^2L^2/4$,
+\eqref{eq:testL} is strict. Consequently
+\[
+ 1<\frac{\sigma(p_0-p_b)}{2h\delta^2}<\frac1{1-6\delta},
+ \qquad
+ \frac4{(1+\sqrt{1+\delta})^2}
+       <\frac{9\sigma(\pM-p_0)}{2h\delta^2}<1 .
+\]
+The corresponding expression for $8(\pN-p_0)$ is the second
+lower bound itself. These estimates are uniform and prove sharpness,
+completing Theorem~\ref{th:spacing}.
+
+
+% ---- threshold ----
+\section{Local spacing and a global comparison}\label{sec:threshold}
+
+We first relate the two sides of $p_0$ for fixed $\sigma,h$, without
+assuming~\eqref{eq:small}. Only a neighborhood of $\delta=0$ is
+needed for the local result. We then give a comparison valid throughout
+$0<\delta<R$.
+
+\subsection{A second-order expansion at the critical front}
+In this subsection $Y,P,\phi,T_1,F,S,Z$ are as in
+Section~\ref{sec:critical}. Set $\epsilon=D\ell$, so
+$\ell^2=\nu_0\epsilon^2$. For real $\epsilon\downarrow0$,
+\begin{equation}\label{eq:d2}
+ d_*=\frac1{\sqrt2}+\frac{21}{20}\epsilon
+   +\frac{\zeta}{\sqrt2}\epsilon^2+O(\epsilon^3),\qquad
+ \zeta=\frac9{20}\nu_0-\frac{11}{2000}.
+\end{equation}
+Here and below an expansion of the critical curve is taken at
+$\lam=1$. We justify the remainder, since an expansion in the
+diffusion coefficient within a differential equation can lose
+uniformity at a profile endpoint.
+
+Write $P_0=1+2Y$ and $V_{00}=(1-Y)P_0$. By the fixed point bounds,
+$F=O(\epsilon)$, $T_1-2=O(\epsilon)$, and
+$S,Z,\ell\dot Z=O(\epsilon^2)$ in supremum norm. In~\eqref{eq:S}
+the first three terms are $O(\epsilon^3)$, and the last is
+$\nu_0\epsilon^2 Z_2+O(\epsilon^3)$ with
+\[
+ Z_2=\phi V_{00,YY}-P_0V_{00,Y}=12Y^2-2Y-1 .
+\]
+As a function of $x=\log(Y/(1-Y))$, $Z_2$ is Lipschitz. Since
+the real kernel $K_\ell$ has mass one and first absolute moment
+$\ell$, $Z=K_\ell*S=\nu_0\epsilon^2 Z_2+O(\epsilon^3)$ uniformly.
+From~\eqref{eq:R}, using the same bounds also for $F/Y$,
+\[
+ T_1=2+t_1\epsilon+O(\epsilon^2),\quad t_1=7\sqrt2/5,\qquad
+ F=\epsilon F_1+O(\epsilon^2Y),\quad F_1=-2\sqrt2 Y/5 .
+\]
+Indeed $F_1=\mathcal R(-\sqrt2 P_0)$ and the bounded remainder
+estimate for $\mathcal R G/Y$ applies. We have
+$P=P_0+\epsilon P_1+O(\epsilon^2)$ with
+$P_1=t_1Y-\sqrt2 YP_0$. Thus the second coefficient of $G$ is
+\[
+ G_2=-\frac{t_1}{2\sqrt2}P_0-\sqrt2 P_1+\nu_0 Z_2+F_1^2/Y .
+\]
+The error is $O(\epsilon^3)$ uniformly, also in the last term by
+the bound on $F/Y$. Taking the mean gives
+$T_1=2+t_1\epsilon+(607/750+3\nu_0/5)\epsilon^2+O(\epsilon^3)$.
+Equation~\eqref{eq:dr} gives~\eqref{eq:d2}.
+
+For any fixed $\sigma,h$, $A$ stays positive near $y=\delta=0$.
+Consequently $\tau$ is small there even when~\eqref{eq:small}
+fails. The construction and identification~\eqref{eq:H} apply
+unchanged because they only require small $\ell$ at fixed $\sigma$.
+By~\eqref{eq:dbounds}, $\HH_y$ is bounded above by a negative
+constant near zero. As $\HH(0,\delta)=\delta$, for small positive
+$\delta$ the first positive zero in $y$ is unique locally, satisfies
+$y_b\sim\sqrt2\delta$, and corresponds to $p_b$. Put $J=J_0$ and
+$A_1=1-21J/20$. At that zero
+\[
+ \epsilon=\frac{k y_b}{C_0-y_b^2}
+     =Jy_b(1+\delta/R+O(\delta^2)).
+\]
+Substitution of $w=y_b/\sqrt2$ in $\HH=0$ gives
+\[
+ 0=\delta-w+2A_1w^2-\frac{21J}{10R}\delta w^2
+                      -2\zeta J^2 w^3+O(\delta^4).
+\]
+Solving successively for $w$ and squaring yields
+\begin{equation}\label{eq:bexp}
+ \frac{L_b}{L_0}=1+4A_1\delta+
+ \left(20A_1^2-\frac{21J}{5R}-4\zeta J^2\right)\delta^2
+ +O(\delta^3).
+\end{equation}
+
+\subsection{The stationary expansion}
+Here we use~\eqref{eq:ef} and a profile estimate proved independently
+in Appendix~\ref{sec:cert}. As $\chi_M\to0$,
+\begin{equation}\label{eq:fmexp}
+ \fM=\frac12-\frac{\chi_M}{20}
+       +\frac{1-3\nu_0}{40}\chi_M^2+O(\chi_M^3),\qquad
+ g(\chi_M)-\fM=\frac{3\nu_0}{40}\chi_M^2+O(\chi_M^3).
+\end{equation}
+The expansion follows by taking the second-degree truncation in
+\eqref{eq:rec}, then using~\eqref{eq:res}. It does not require a
+smooth continuation of the stationary profile in $\chi_M$.
+For fixed $\sigma,h$, $\chi_M=O(\delta)$ by~\eqref{eq:ef}, hence
+$\fM\to1/2$. Equations~\eqref{eq:ef} and~\eqref{eq:fmexp} give
+\begin{align}
+ \fM&=\frac12-\frac{J}{30}\delta+
+ \left[-\frac{J}{20}\left(\frac{2J}{135}-\frac4{27}+\frac{2}{3R}\right)
+           +\frac{(1-3\nu_0)J^2}{90}\right]\delta^2+O(\delta^3),
+       \label{eq:fdelta}\\
+ \frac{9L_M}{L_0}
+ &=1-\frac{20+J}{45}\delta
+   +\frac{500+50J+(11-45\nu_0)J^2-45J/R}{2025}\delta^2
+   +O(\delta^3),\label{eq:mexp}\\
+ \frac{8L_N}{L_0}
+ &=\frac4{(1+\sqrt{1+\delta})^2}
+   =1-\frac12\delta+\frac5{16}\delta^2+O(\delta^3).
+       \label{eq:nexp}
+\end{align}
+For instance, $e_1=2\delta/3+(2J/135-4/27)\delta^2+O(\delta^3)$
+and $\chi_M=Je_1(1+\delta/R+O(\delta^2))$, which gives the first
+line. Substituting $x=\fM e_1^2$ gives the second. Dividing
+\eqref{eq:mexp} by~\eqref{eq:nexp} proves~\eqref{eq:side}.
+The corresponding relative errors of the two scalar approximations
+are
+\begin{equation}\label{eq:rel}
+ \frac{\pcu-\pM}{L_N}\sim\frac{8J}{405}\delta,\qquad
+ \frac{\psc-\pM}{L_N}\sim\frac{8\nu_0J^2}{405}\delta^2 .
+\end{equation}
+Indeed $\chi_M\sim2J\delta/3$, $\dd\Theta/\dd f\to16/27$ near
+$f=1/2$ and the derivative of $f-g(\chi(f))$ tends to one. Apply
+the mean value theorem to~\eqref{eq:fmexp}.
+
+\begin{proof}[Proof of Theorem~\ref{th:local}]
+The linear terms of~\eqref{eq:bexp}--\eqref{eq:nexp} give the four
+cutoffs. In particular,
+\[
+ \frac{L_b}{L_M}=9+\frac45(50-47J)\delta+O(\delta^2),\qquad
+ \frac{L_b}{L_N}=8+\frac{12}5(15-14J)\delta+O(\delta^2).
+\]
+At $J=20/21$ and $J=15/14$ the quadratic coefficients of
+$(L_b-L_0)/L_0$ and $(L_b-8L_N)/L_0$, respectively, both reduce
+to $-21J/(5R)-4\zeta J^2$ at the indicated value of $J$.
+At $J=50/47$ the coefficient of $\delta^2$ in $L_b/L_M$ is
+\[
+ -\frac{40}{6627}\left(3000\nu_0-29+\frac{6627}{R}\right).
+\]
+Finally at $J=5/2$ the coefficient in $\TM$ is
+$-(60\nu_0-13+24/R)/486$. All are strictly negative.
+To see this, use
+$J=k(R+1)/[R(R+\sigma)]$, which for $R\ge1$ is at most $2/R$
+by monotonicity in $\sigma$. Thus $R\le21/10$ at the first three
+values and $R<1$ at the last. Together with $\zeta\ge-11/2000$
+this gives the signs. Since $L_0>9L_M$ always by~\eqref{eq:cub},
+the last assertion follows.
+\end{proof}
+
+
+% ---- globalratio ----
+\subsection{A global one-sided criterion}
+We prove the equivalence~\eqref{eq:iff}. Necessity follows from
+\eqref{eq:side}. For sufficiency, take the probability density
+$6y(1-y)$ on $[0,1]$ and put $X=y-1/2$,
+$d=\chi/(1+\chi/2)$. Pairing $X$ and $-X$ in~\eqref{eq:g} gives
+\begin{equation}\label{eq:cov}
+ 1-2g=2d\,V(d),\qquad
+ V(d)=\frac{\mathbb E[X^2/(1-d^2X^2)]}{\mathbb E[1/(1-d^2X^2)]}
+ \ge\mathbb E X^2=\frac1{20}.
+\end{equation}
+Indeed the weight increases with $X^2$. The same argument with a
+ratio of two weights shows that $V$ is nondecreasing for $0\le d<2$.
+In particular $1-2g\ge\chi/(10+5\chi)$.
+
+Use the point $x=8T^2/9$ and $u,v,D$ in~\eqref{eq:Dfun},
+and mark quantities there by a subscript $\rm t$. Strict concavity
+gives
+\[
+ 1-2f_{\rm t}=\frac{D(T)}u<\frac{4T}{9u}<\frac T3 .
+\]
+Set $\lambda_0=h/\sigma$ and $l=k(1+\lambda_0)$, so that
+$R=q/\lambda_0-\sigma$ and $J_0=l/R$ increases strictly in
+$\lambda_0$. Write $l_*$ for the value of $l$ at $J_0=5/2$.
+Eliminating $R$ gives
+\begin{equation}\label{eq:lstar}
+ 2l_*^2+(3\sigma-2)l_*-5(1+\sigma)=0,\qquad 2<l_*<13/6 .
+\end{equation}
+If $J_0\ge5/2$, then $R\le2l_*/5<0.9$ and $T<1/2$.
+Consequently
+\begin{align}
+ H:=\frac{Tu}{\chi_{\rm t}}
+ &=\frac{R-\delta}{l}+\frac{8T^2}{9k}
+ \le\frac25-\frac{2T+T^2}{l_*}+\frac{8T^2}{9k}
+ \notag\\
+ &<\frac25-\frac89T+\frac49T^2
+ <\frac25-\frac23T<\frac{u(3-5T)}{10} .\label{eq:globaltest}
+\end{align}
+We used $R-\delta>0$, $l\ge l_*$ and $l_*<9/4$.
+Equivalently $T/3<\chi_{\rm t}/(10+5\chi_{\rm t})$.
+Thus $f_{\rm t}>g(\chi_{\rm t})$. The monotonicity of
+$\chi f$ and $\chi g$ in opposite directions gives
+$\TM<\Theta(\psc)<8/9$, proving~\eqref{eq:iff} even at the
+borderline. This also shows that the same equivalence holds with
+$\Theta(\psc)$ in place of $\TM$.
+
+\subsection{Confining any crossing to a short interval}
+Now suppose $49/20\le J_0<5/2$. Since $l<l_*<13/6$,
+$R=l/J_0<0.9$. Hence $l=k(R+1)/(R+\sigma)>2$, so $R>0.8$
+and $T<2/5$. These estimates also justify the assertion after
+Theorem~\ref{th:ratio} concerning the number of selection changes
+by Proposition~\ref{prop:filters}.
+
+For $u_0=4/3+T/5$,
+$u_0^2-z_0u_0+8/9=T(4T/225-2/135)<0$, so $u>u_0$.
+The stronger test
+\begin{equation}\label{eq:outer}
+ H=\frac1{J_0}-\frac{2T+T^2}{l}+\frac{8T^2}{9k}
+ <\frac25-\frac{41}{75}T-\frac{91}{1000}T^2
+ =\frac{u_0(9u_0-20T)}{40}
+\end{equation}
+implies $1-2g(\chi_{\rm t})>4T/(9u)$ by~\eqref{eq:cov}.
+Indeed $u(9u-20T)$ is increasing for $u\ge u_0$.
+For $0.023\le T\le2/5$,~\eqref{eq:outer} follows from
+\[
+ \left(\frac{12}{13}-\frac{41}{75}\right)T-
+ \left(\frac89-\frac6{13}+\frac{91}{1000}\right)T^2
+ >\frac{2}{245}\ge\frac1{J_0}-\frac25 .
+\]
+The minimum of the concave quadratic occurs at an endpoint.
+Therefore $\TM<8/9$ throughout this range, while~\eqref{eq:side}
+gives the opposite sign for small $T>0$. By continuity at least one
+crossing exists, and each satisfies
+\begin{equation}\label{eq:short}
+ 0<T<0.023,\qquad 0<\delta<0.046529 .
+\end{equation}
+The argument in the next section proves uniqueness using estimates
+on actual stationary profiles at possible crossing points.
+
+
+
+% ---- crossing ----
+\section{Uniqueness and separation of the crossing}\label{sec:cross}
+Assume throughout this section that $49/20\le J_0<5/2$.
+The comparison will use two stationary profiles on the same
+interval of infected fractions. No monotonicity of $\TM$ in
+$\delta$ is assumed.
+
+\subsection{Parameters at the test point}
+For $0<T<0.023$ write $w=3u/4-1$ at $x=8T^2/9$. By~\eqref{eq:Dfun},
+\begin{equation}\label{eq:w}
+ f_{\rm t}=\frac1{2(1+w)^2},\qquad T=\frac{6w(1+2w)}{1+w},
+ \qquad \frac{\chi_{\rm t}}w=\frac{8(1+2w)}H ,
+\end{equation}
+where $H$ is given by~\eqref{eq:outer}.
+It follows that $0<w<0.004$, $0.49602<f_{\rm t}<1/2$,
+and $H>0.4-0.046529/2$ gives $\chi_{\rm t}<0.0818$.
+Primes here denote $w$-derivatives. Since $T'\ge6$,
+\[
+ H'\le\left[-\frac{12}{13}
+       +\left(\frac{16}{9}-\frac{12}{13}\right)T\right]T'<-5.4 .
+\]
+In particular $\chi_{\rm t}/w$ increases strictly,
+$(\chi_{\rm t}/w)'>16J_0$, $\chi_{\rm t}'>8J_0\ge19.6$
+and $|f_{\rm t}'|\le1$. Also
+\begin{equation}\label{eq:testinc}
+ \frac{f_{\rm t}-g(\chi_{\rm t})}{w}
+ =-\frac{2+w}{2(1+w)^2}
+  +\frac{8(1+2w)}{H+4w(1+2w)}
+       V\left(\frac{\chi_{\rm t}}{1+\chi_{\rm t}/2}\right).
+\end{equation}
+The first term has derivative greater than $1.4$, and the second
+increases since its denominator has derivative less than
+$-5.4+4(1+4\cdot0.004)<0$ and $V$ is nondecreasing.
+
+\subsection{The stationary profile on the unit interval}\label{sec:unit}
+All subsequent profile quantities refer to the true stationary rate.
+Suppress the subscript $M$, and put
+\begin{equation}\label{eq:units}
+ y=U/E,\quad J=Aj/(\sigma E^2),\quad
+ \beta=\nu_0\chi^2=\sigma(E/A)^2,\quad t=\sqrt{A\beta}\,\xi .
+\end{equation}
+The function $J$ in this section denotes the scaled reaction along a
+profile, with $J(0)=-f$ and $J(1)=0$ when expressed in the variable
+$y$. Define
+\begin{equation}\label{eq:operators}
+ \op{P}(y)=-2\int_0^y vP(v)\dd v,\qquad
+ \TT(P,V)=\op{P}V_{yy}-yP V_y,\qquad q_f(y)=(1-y)(y-f) .
+\end{equation}
+In these variables~\eqref{eq:uj} becomes
+\begin{equation}\label{eq:unit}
+ \begin{aligned}
+ y_{tt}&=-yJ,\qquad y_t^2=\op{J}=:B,\qquad
+                  2\int_0^1 yJ(y)\dd y=0,\\
+ -\beta J_{tt}+(1+\chi y)J&=q_f,\qquad J_{tt}=\TT(J,J).
+ \end{aligned}
+\end{equation}
+The integral condition follows by integrating $B_y=-2yJ$ and
+using zero slopes at both ends. The last identity is initially used
+only for $0<y<1$.
+
+\begin{lemma}[Estimates on a stationary profile]\label{lem:strip}
+Suppose $0.496<f<1/2$ and $0<\chi\le s_0=0.082$.
+Then, with $q_*=q_{1/2}$,
+\begin{equation}\label{eq:jetbounds}
+ \begin{gathered}
+ \norm{J_y}<1.55,\qquad \norm{J_{yy}}<2.31,\qquad
+ \norm{\TT(J,J)}<1.94,\\
+ \norm{yJ}<0.058,\qquad \norm{J-q_*}<0.012 .
+ \end{gathered}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Here $\beta\le0.001681$, and $\norm{J}\le1/2$ by the maximum
+principle. Put $Z=-y_t>0$, $P=J_y$, $V=J_{yy}$,
+$\mathcal L=-\beta\partial_t^2+1+\chi y$.
+Since $W=U+j-r$ decreases, $1+(\sigma E/A)P>0$.
+Thus $\beta yP\ge-\chi y/k$. From $Z_t=yJ$ and
+$Z_{tt}=-(J+yP)Z$ we get
+\[
+ \mathcal L Z=(1+\chi y+\beta J+\beta yP)Z\ge(1-\beta/2)Z,\qquad
+ \mathcal L(-J_t)=(q_f'-\chi J)Z .
+\]
+Both $Z$ and $J_t$ vanish at both ends, so comparison gives
+$|P|\le(1.5+\chi/2)/(1-\beta/2)<1.55$.
+
+Differentiate $-\beta(BJ_{yy}-yJJ_y)+(1+\chi y)J=q_f$ twice
+in the open interval and return to $t$. With $g_1=Z_t/Z$,
+\begin{align*}
+ \mathcal L_2&=-\beta\partial_t^2-4\beta g_1\partial_t
+                      +1+\chi y+4\beta J+5\beta yP,\\
+ \mathcal L_2 V&=-2-2\chi P-2\beta P^2,\\
+ Z^2\mathcal L_2(Z^{-2})&=1+\chi y+2\beta J+3\beta yP+2\beta g_1^2>0 .
+\end{align*}
+The last identity uses $(g_1)_t=-J-yP-g_1^2$.
+At either end $Z^2 V=J_{tt}+yJP\to0$ by~\eqref{eq:unit}.
+Compare $\pm V$ with a constant plus $\varepsilon Z^{-2}$ and
+let $\varepsilon\downarrow0$. The positive zero-order coefficient
+is at least $1-9.75\beta$, hence
+\[
+ |V|\le\frac{2+2\chi(1.55)+2\beta(1.55)^2}{1-9.75\beta}<2.31 .
+\]
+This argument needs no endpoint smoothness of $J(y)$.
+Now $B\le y^2/2$ gives $|\TT(J,J)|\le(2.31+1.55)/2<1.94$.
+Finally use $J=(q_f+\beta\TT(J,J))/(1+\chi y)$ and
+$\norm{yq_*}=1/(12\sqrt3)<0.05$ for the last two inequalities.
+\end{proof}
+
+\subsection{Comparing the area corrections}
+Let $\psi=y/(1+\chi y)$, $a_1=(5y\psi'+\psi)/2$ and $b_2=-\psi''$,
+where primes denote $y$-derivatives. Integrating by parts twice using
+$B(0)=B(1)=0$, $J(1)=\psi(0)=0$, and $B_y=-2yJ$, we find
+\begin{equation}\label{eq:correction}
+ \begin{aligned}
+ N&=-\int_0^1\psi\,\TT(J,J)\dd y
+   =\int_0^1(a_1J^2+b_2 BJ)\dd y,\qquad D_1=N/H_0(\chi),\\
+ f&=g(\chi)-\nu_0\chi^2D_1 .
+ \end{aligned}
+\end{equation}
+For the second line insert $J$ from~\eqref{eq:unit} into the integral
+condition there. We use this formula for profiles in the range of
+Lemma~\ref{lem:strip}.
+
+\begin{lemma}\label{lem:pair}
+Take two such stationary profiles at the same $\sigma$ and denote the
+second value minus the first by $\Delta$. If $\Delta\chi>0$ and
+$|\Delta f|\le\Delta\chi/19$, then
+\[
+ \norm{\Delta J}<0.2\Delta\chi,\qquad
+ D_1>0.048\ \text{for both profiles},\qquad
+ |\Delta D_1|<0.48\Delta\chi,\qquad \Delta(\chi D_1)>0 .
+\]
+\end{lemma}
+\begin{proof}
+Compare the functions at common $y$, using the $t$ variable of the
+second wave for the operator $\mathcal L$. Subtracting the two
+equations gives
+\begin{align*}
+ \mathcal L\Delta J={}&-(1-y)\Delta f-yJ_1\Delta\chi\\
+   &+(\Delta\beta)\TT(J_1,J_1)+\beta_2\TT(\Delta J,J_1).
+\end{align*}
+Since $|\Delta\beta|\le(s_0/2)\Delta\chi$ and
+$|\op{\Delta J}|\le y^2\norm{\Delta J}$, the maximum principle gives
+\[
+ \norm{\Delta J}\le
+ \frac{1/19+0.058+1.94s_0/2}{1-0.001681(2.31+1.55)}
+             \Delta\chi<0.2\Delta\chi .
+\]
+The endpoint differences $0,-\Delta f$ also satisfy this bound.
+
+For transparency the integral estimates are included. All integrals
+in the rest of the proof are over $[0,1]$ with respect to $y$. We have
+\[
+ \int y|q_*|=\frac1{32},\quad \int y^2|q_*|=\frac1{64},\quad
+ \int yq_*^2=\frac1{240},\quad \int y^2q_*^2=\frac1{840}.
+\]
+Expanding $J^2$ about $q_*$ with error $\norm{J-q_*}<0.012$ gives
+\[
+ \int y|J|<0.038,\qquad 0.0034<\int yJ^2<0.005,\qquad
+ \int y^2J^2<0.0017 .
+\]
+Also $\op{q_*}=y^2(1-y)^2/2$, hence
+$0\le B\le y^2(1-y)^2/2+0.012y^2\le0.087y$ and $\int B<0.021$.
+Direct differentiation gives
+\[
+ 2.56y\le a_1\le3y,\quad 0\le b_2\le2s_0,\quad
+ |\partial_\chi a_1|\le5.5y^2,\quad |\partial_\chi b_2|\le2 .
+\]
+Thus $0.008<N<0.016$ since the second integral in
+\eqref{eq:correction} has modulus at most $2s_0(0.087)(0.038)$.
+Using $|\Delta B|\le y^2\norm{\Delta J}$ in the product differences,
+\begin{align*}
+ \frac{|\Delta N|}{\Delta\chi}
+ &\le5.5(0.0017)+6(0.038)(0.2)+2(0.087)(0.038)\\
+ &\qquad{}+2s_0(0.2)(0.038+0.021)<0.064 .
+\end{align*}
+Since $1/[6(1+s_0)]\le H_0\le1/6$ and $|H_0'|\le1/12$,
+$D_1>0.048$ and
+\[
+ \frac{|\Delta D_1|}{\Delta\chi}
+ \le6(1+s_0)(0.064)+[6(1+s_0)]^2(0.016)/12<0.48 .
+\]
+It follows that $\Delta(\chi D_1)>(0.048-0.48s_0)\Delta\chi>0$.
+\end{proof}
+
+
+% ---- gap ----
+\subsection{Uniqueness, quantitative separation and the limiting crossing}
+If two crossings existed, both would satisfy~\eqref{eq:short}.
+In order of increasing $w$ they would have
+$\Delta\chi>0$ and $|\Delta f|\le\Delta\chi/19$ by~\eqref{eq:w}.
+By Lemma~\ref{lem:pair}, $\chi D_1$ would increase strictly between
+them. But~\eqref{eq:correction} would require
+\begin{equation}\label{eq:two}
+ \frac{f-g(\chi)}w=-\nu_0\frac{\chi}w(\chi D_1)
+\end{equation}
+at both points. The left side increases by~\eqref{eq:testinc} and
+the right side decreases. This contradiction proves uniqueness,
+and continuity gives the sign assertion in~\eqref{eq:gap}.
+
+We give details for the separation estimate since the closeness of
+the two values can make numerical tests inconclusive.
+First let $T<0.023$, write $w_\times$ for the crossing and put
+$d_w=|w-w_\times|>0$. Since $(2T+T^2)'<13$ by~\eqref{eq:w}, it
+suffices to prove $|\TM-8/9|>wd_w/4$. Suppose instead that the
+difference is at most $wd_w/4<0.000004$. Between $f_{\rm t}$ and
+$\fM$ one has $\Theta>0.88$, $f<1/2$ and $e_1\le\delta$.
+Thus~\eqref{eq:xprime} gives $\dd\Theta/\dd f>1/2$ and
+\[
+ |\fM-f_{\rm t}|\le wd_w/2,\qquad f>0.496 .
+\]
+On the same interval, $R>0.8$ and~\eqref{eq:ef} give
+$\chi\le2.5\delta/[1.496(1-\delta/0.8)]<0.083$.
+Using $-\chi'/\chi=-e_1'/e_1+x'/(C_0+x)$ with primes now denoting
+$f$-derivatives gives $|\chi'|<0.1$. Hence
+$|\chi_M-\chi_{\rm t}|\le0.05wd_w$ and $\chi_M<0.082$.
+
+Compare the true stationary front here with the front at the
+crossing, in order of increasing $w$. We obtain
+$\Delta\chi>(19.6-0.0002)d_w$ and
+$|\Delta f|\le1.002d_w<\Delta\chi/19$. Lemma~\ref{lem:pair}
+therefore makes $\chi D_1$ increase. The test quantity
+$\chi_{\rm t}/w$ has derivative greater than $16J_0$, and its
+perturbation is at most $0.05d_w$, so the true ratio also increases.
+The expression in~\eqref{eq:testinc} has derivative greater than
+$1.4$. Replacing the test values by stationary values perturbs it
+by at most $(0.5+0.05/4)d_w$, since $|g'|\le1/4$.
+This again contradicts~\eqref{eq:two}.
+
+For $0.023\le T<2/5$ we have $z_0^2-32/9<5/8$ and
+\[
+ D''(T)=-\frac{16}{243(z_0^2-32/9)^{3/2}}<-0.13 .
+\]
+Thus $D(T)<4T/9-0.065T^2$. By~\eqref{eq:outer},
+$1-2g(\chi_{\rm t})>4T/(9u)$. Using
+$u<4/3+2T/9<13/9$ by concavity, we obtain
+$f_{\rm t}-g(\chi_{\rm t})>9T^2/400$.
+We already know $\pM<\psc<p(f_{\rm t})$, and $g(\chi(f))$
+increases, so $\fM<g(\chi_{\rm t})$. Throughout this interval
+$e_1\ge T$, $f\le1/2$. By~\eqref{eq:xprime} and monotonicity of
+$e_1^2/(1+f+2fe_1)$ in $e_1$,
+$\dd\Theta/\dd f\ge1/(3+2T)>5/19$. Multiplication and
+$\delta\le12T/5$ give $8/9-\TM>\delta^2/1000$.
+This proves~\eqref{eq:gap} and completes Theorem~\ref{th:ratio}.
+
+\begin{corollary}\label{cor:limit}
+The crossing is simple and $\dx$ depends real analytically on
+$(\sigma,h)$ in the interior of the stated range. Fix $\sigma$ and
+let $J_0$ increase to $5/2$ from below by varying $h$. Write $R_*=2l_*/5$ and
+$B_*=(60\nu_0-13+24/R_*)/486>0$. Then
+\begin{equation}\label{eq:crosslaw}
+ \dx=\frac{8}{405B_*}(5/2-J_0)+O((5/2-J_0)^2).
+\end{equation}
+\end{corollary}
+\begin{proof}
+Proposition~\ref{prop:analytic} gives analyticity of $\TM$ in
+$(\sigma,h,\delta)$ by~\eqref{eq:invert} and~\eqref{eq:fold}.
+The signed bound~\eqref{eq:gap} implies
+$\partial_\delta\TM(\dx)\le-\dx/1000<0$, so the analytic implicit
+function theorem applies. Next divide~\eqref{eq:gap} by $\delta$
+and let $\delta\downarrow0$.
+By~\eqref{eq:side} this gives
+$\dx\le1000(20-8J_0)/405$. The remainders of
+\eqref{eq:mexp}--\eqref{eq:nexp} are uniform for $J_0$ in a fixed
+small neighborhood of $5/2$ by the finite residual estimate in
+Appendix~\ref{sec:cert} and the positive denominators
+in~\eqref{eq:ef}. The second coefficient of $\TM$ is
+$-B_*+O(5/2-J_0)$ there. Divide the expansion of $\TM-8/9$ at the
+crossing by $\dx$ and use the preceding upper bound.
+\end{proof}
+
+
+
+% ---- globalspacing ----
+\section{Three changes in the ordering of lengths}\label{sec:globalspacing}
+We prove Theorem~\ref{th:globalspacing}. In this section fix
+$\sigma,h$ satisfying~\eqref{eq:small} and vary $a$ via
+\eqref{eq:invert}. We use dimensionless lengths
+\begin{equation}\label{eq:glen}
+ z_b=\frac{\sigma L_b}{h},\quad x_M=\frac{\sigma L_M}{h},
+ \qquad Z_0=2\delta^2,\quad Z_M=9x_M,\quad Z_N=8T^2 .
+\end{equation}
+We have $Z_0>Z_M>Z_N$ on $0<\delta<R$ by
+\eqref{eq:cub} and Section~\ref{sec:spacing}. Write
+\[
+ \nu=\frac{\sigma}{\sigma+h},\qquad
+ 1-\nu=\frac{q}{R+1},\qquad C_0=\nu(R-\delta).
+\]
+Thus $\nu>15/16$. Recall $v=A_0/A$ and the reference value $S_0>5$
+from Section~\ref{sec:path}. The first transition occurs at the
+unique solution $v_1\in(S_0,q/h)$ of $m=\theta(\alpha)$.
+This solution is continuous in $\delta$ by strict monotonicity in
+$v$ and continuity of the threshold. Its distance from $p_0$ in
+the $z$ coordinate is
+\begin{equation}\label{eq:zfirst}
+ z_1=C_0(1-1/v_1)>\tfrac34(R-\delta).
+\end{equation}
+
+At $\dc$ the last equality with the linear prediction is the
+isolated point $y_{\rm c}$, so $z_b=y_{\rm c}^2<1/4$.
+For $\delta>\dc$ we have $z_b=z_1$. The right limit of $z_b$
+therefore exceeds $3(R-\dc)/4$. The jump reflects the disappearance
+of two transitions. It does not entail a discontinuity of the speed.
+
+For $0<\delta\le1/6$,~\eqref{eq:chain} gives $z_b>Z_0$.
+For $1/6<\delta\le2$ this follows from~\eqref{eq:zfirst} and
+$R\ge15$. For $\delta\ge3R/11$ we have $T>1$ and
+$Z_N/\delta=8T/(2+T)>8/3$, so $Z_N>R-\delta>z_b$.
+It remains to compare the lengths on
+\begin{equation}\label{eq:middle}
+                   2\le\delta\le 3R/11 .
+\end{equation}
+We show that $z_b/\delta$ decreases strictly there and that
+$Z_i/\delta$ increases strictly for $i=0,M,N$. This is immediate for $Z_0,Z_N$.
+
+\subsection{Comparing the first transitions}
+\begin{lemma}\label{lem:ray}
+On~\eqref{eq:middle}, $z_1/\delta$ is strictly decreasing.
+\end{lemma}
+\begin{proof}
+Follow a ray $z=\lambda\delta$, $\lambda>0$, for as long as
+$S_0\le v\le q/h$. Here $1-1/v=z/C_0$, and $d=h/A_0=(\sigma+h)/(R-\delta)$.
+Both $v$ and $d$ increase, so $\alpha=1/[dv(v-1)]$ decreases.
+Use $\kappa=Rd-h$ and differentiate~\eqref{eq:vpath} along the ray.
+With $\mathcal A(v)=2v-1+\kappa v^2-\kappa/d$, we obtain
+\begin{equation}\label{eq:raydiff}
+ \frac{(R-\delta)(1+e)^2}{dv(v-1)}\frac{\mathrm dm}{\mathrm d\delta}
+  =-\frac{R}{\delta}\mathcal A(v)+\frac{R}{v-1}-1+hv .
+\end{equation}
+In fact $v'=v(v-1)R/[\delta(R-\delta)]$ and $d'=d/(R-\delta)$.
+Since $hv\le q$ and $\mathcal A$ increases in $v$, it suffices to
+prove $\mathcal A(S_0)>\delta/(S_0-1)$.
+
+Write $S=S_0$ and $\omega_1=1-(2S-1)/R\in(0,1)$.
+The defining equation for $S$ gives $(\sigma+h)S^2=(R+1/20)\omega_1$.
+Consequently
+\begin{equation}\label{eq:raybound}
+ \mathcal A(S)=(1-\nu)[R-\delta-(R+1/20)\omega_1]
+                +\frac{R\omega_1(\delta+1/20)}{R-\delta}.
+\end{equation}
+If $\omega_1\ge1/4$ and the square bracket is nonnegative, the last
+term exceeds $\delta/4$. If the bracket is negative, then
+$\omega_1>(8/11)(300/301)>1/2$ and the first term is greater
+than $-(\delta+1/20)/16$. Again $\mathcal A(S)>\delta/4$.
+Use $S>5$ in both cases.
+
+If $0<\omega_1<1/4$, then $S>3R/8$, so
+$\sigma<(\sigma+h)=(R+1/20)\omega_1/S^2<\omega_1/2$.
+By $R\ge15$ and~\eqref{eq:middle}, formula~\eqref{eq:raybound} gives
+\[
+ \mathcal A(S)>
+ \frac{15}{16}(1-\omega_1/2)
+       \left(\frac8{11}-\frac{301}{300}\omega_1\right)+2\omega_1
+ >\frac23(1+\omega_1)
+ >\frac{6}{11(14/15-\omega_1)}
+ \ge\frac{\delta}{S-1}.
+\]
+For the penultimate inequality multiply by $14/15-\omega_1$
+and check the two endpoints of the resulting concave quadratic.
+The last uses $2(S-1)=R(1-\omega_1)-1$.
+
+Thus $m$ decreases strictly on the ray and $\theta(\alpha)$ is
+nondecreasing by~\eqref{eq:orderTheta}. Start the ray at $z_1$ for
+a given $\delta$ in~\eqref{eq:middle}. At a larger $\delta$ it lies
+strictly on the side $m<\theta(\alpha)$, where $v>v_1$ and $z>z_1$.
+If the ray has already passed $p=0$, the inequality $z>z_1$ holds
+because the maximal feasible $z=C_0(1-h/q)$ decreases with $\delta$.
+This proves the lemma.
+\end{proof}
+
+\subsection{Comparing stationary fronts at different parameters}
+\begin{lemma}\label{lem:dilate}
+If $R\ge15$, the function $x_M/\delta$ increases strictly on
+$0<\delta\le3R/11$.
+\end{lemma}
+\begin{proof}
+Fix a stationary front in this range. Put
+\[
+ x=x_M,\quad H=C_0+x=\sigma A/h,\quad
+ u=\sigma E/h,\quad v_0=\sigma F/h .
+\]
+Thus $u+v_0=\delta-x$, $uv_0=x$, $f=v_0/u<1/2$.
+We have
+\[
+ F/A=v_0/H<\frac{\delta}{3\nu(R-\delta)}<\frac2{15}.
+\]
+Because the speed is zero, the sufficient condition~\eqref{eq:pos}
+for positive speed fails. Hence $2f>1-4/15-(13/12)(2/15)^2>2/3$.
+In particular
+\begin{equation}\label{eq:fdilate}
+           f>\frac13>\frac{\nu\delta-x}{\nu R}.
+\end{equation}
+Along this stationary front we also have
+\begin{equation}\label{eq:wdilate}
+       W\ge l U,\qquad l=1-r/E=1+\sigma v_0/H .
+\end{equation}
+Indeed the second reaction minus $l$ times the first at $W=lU$
+equals $l(\sigma+l-1)U(E-U)$. This difference decreases in $W$,
+so a negative minimum of $W-lU$ is impossible.
+
+Replace $(\delta,x)$ by $(t\delta,tx)$ for $t>1$ close to one.
+Use tildes for the resulting parameters. The point is still
+bistable by openness. Then
+\[
+ \widetilde H=H+(t-1)(x-\nu\delta),\qquad
+ \Lambda=\widetilde r/r=tH/\widetilde H .
+\]
+Test the profile $\Lambda (U,W)(\sqrt\Lambda\,\xi)$ at speed zero
+in the new equations. Its first residual vanishes. The second,
+divided by $\Lambda$, is
+\[
+ (\widetilde C-\Lambda C)U+(\Lambda A-\widetilde A)W
+ =(t-\Lambda)h(u+v_0)U+(\Lambda A-\widetilde A)(W-U),
+\]
+with $U,W$ evaluated at $\sqrt\Lambda\,\xi$. We used
+$C=A+\Delta-\sigma r$ and $\widetilde\Delta=t\Delta$.
+The coefficient $\Lambda A-\widetilde A$ is positive for $t>1$
+sufficiently close to one, since the derivative at one of
+$\Lambda H-\widetilde H$ is $\nu(R+\delta)-x>0$.
+By~\eqref{eq:wdilate} the second residual divided by $\Lambda hU$
+is therefore at least
+\begin{equation}\label{eq:lowerdilate}
+ (t-\Lambda)u+(t-\widetilde H/H)v_0
+ =(t-1)\left[-\frac{t(\nu\delta-x)}{\widetilde H}u
+                          +\frac{\nu R}{H}v_0\right]>0 ,
+\end{equation}
+where the last step follows from~\eqref{eq:fdilate} by continuity.
+
+This strict sign also holds at the left plateau. Its first residual
+is zero, so $\widetilde Q(\Lambda E)>0$. The plateau lies strictly
+below the new upper equilibrium in both components. The scaled
+profile is decreasing to zero. As in Lemma~\ref{lem:testb}, sliding
+it below the new front excludes any nonpositive speed. Therefore
+$x_M(t\delta)>t x_M(\delta)$ for all sufficiently small $t-1>0$.
+A continuous function with this strict right increase at every
+interior point increases strictly on the interval. Indeed a maximum
+on any compact subinterval can occur only at its right endpoint.
+\end{proof}
+
+These lemmas and continuity prove that each of $Z_0,Z_M,Z_N$ crosses
+$z_b$ exactly once, in the stated order.
+
+
+% ---- gexp ----
+\subsection{Asymptotic locations of the three crossings}
+We first show that
+\begin{equation}\label{eq:zlarge}
+       v_1>R/64,\qquad z_1=R-\delta+O(1)
+\end{equation}
+uniformly. At $v=v_1$, $1<m=\theta(\alpha)<24$ and
+$2\alpha(m-1)^2\le m(m-1+\sigma)$ by~\eqref{eq:testP}.
+The strict upper bound $24$ follows from the strict lower profile
+at $m=24$ in Proposition~\ref{prop:theta}. Suppose $v\le R/64$ and
+put $P=dRv/(1+e)$, where $e=dv(v-1)$. Since
+$h/d=(1-\nu)(R-\delta)<1$, $\sigma<dR$ and $v>5$,
+\[
+ m-1+\sigma\le P,\qquad
+ m-1=\frac{\kappa v-\sigma-(1+\sigma)e}{1+e}
+ >P\left(1-\frac1v-\frac{2v}{R}\right)>\frac34P .
+\]
+If $e\ge1$, then $P\ge R/[2(v-1)]$ and $m-1>24$.
+If $e<1$, then
+\[
+ \frac{2\alpha(m-1)^2}{m(m-1+\sigma)}
+  >\frac{3P}{64e}>\frac{3R}{128(v-1)}>1 .
+\]
+Both cases are impossible. This proves the first bound and the
+second follows from~\eqref{eq:zfirst} and $1-\nu<1/R$.
+
+At the first and last of the three crossings,
+\[
+ 2\delta_0^2+\delta_0=R+O(1),\qquad
+ 9T_N^2+2T_N=R+O(1),\qquad T_N=\sqrt{1+\delta_N}-1 .
+\]
+Solving these quadratics gives the expansions of $\delta_0,\delta_N$
+in~\eqref{eq:globalscale}. For the middle crossing write $x=x_M$
+at $\delta=\delta_M$ and $f=\fM$. Here $1/3<f<1/2$ by the proof
+of Lemma~\ref{lem:dilate}. Hence
+\[
+ \delta_M=x+(f^{-1/2}+f^{1/2})\sqrt x,\qquad
+ 9x+\delta_M=R+O(1),\qquad x=R/10+O(\sqrt R).
+\]
+It follows that $\chi_M=k\sqrt{x/f}/(C_0+x)=O(R^{-1/2})$.
+By~\eqref{eq:gerror} and the bound on $g'$, we have
+$f=1/2+O(R^{-1/2})$. Thus $\delta_M=x+3\sqrt{x/2}+O(1)$.
+Eliminating $x$ proves the middle expansion, with all constants
+uniform in $\sigma$. This completes Theorem~\ref{th:globalspacing}.
+
+\begin{corollary}\label{cor:firstscale}
+For fixed $\sigma$ define $\theta_0=\lim_{\alpha\downarrow0}\theta(\alpha)$.
+As $R\to\infty$, uniformly for $0<\delta\le3R/11$, the first
+transition satisfies
+\[
+ \frac{\sigma p_1}{h}
+    =\theta_0\left(1-\frac{\delta}{R}\right)+O_\sigma(R^{-1}).
+\]
+\end{corollary}
+\begin{proof}
+At $v=v_1$,~\eqref{eq:zlarge} gives $\alpha=O_\sigma(R^{-1})$.
+The limit exists by Proposition~\ref{prop:theta}, and
+\eqref{eq:orderTheta} gives
+$0\le\theta_0-\theta(\alpha)\le\alpha(\theta(\alpha)-q)$.
+From~\eqref{eq:vpath},
+\[
+ m+\sigma-\frac R{v_1}
+  =\frac{1-hv_1-R/v_1+Rd}{1+e}=O_\sigma(R^{-1}).
+\]
+Hence $R/v_1=\theta_0+\sigma+O_\sigma(R^{-1})$.
+Since $a/A_0=h/q=\sigma/(R+\sigma)$, substitution into
+$\sigma p_1/h=C_0(1/v_1-h/q)$ proves the formula.
+\end{proof}
+
+
+
+% ---- examples ----
+\section{Two examples}\label{sec:examples}
+The examples illustrate different parameter regimes. The first
+varies $p$ at fixed kinetic parameters, then varies $a$ to locate
+the merger of two transitions. The second varies $a$ at fixed
+$\sigma,h$ to pass through the cubic ratio. The analytic conclusions
+above are independent of these computations.
+
+\subsection{Three transitions, a merger and a reversal}
+Take
+\begin{equation}\label{eq:sample}
+ \sigma=1/4,\qquad \mu=\omega=0.00472,\qquad\gamma=0.25528 .
+\end{equation}
+Then $h=0.01$, $a=0.00944$, $p_0=0.69856$, $R=18.5$,
+$\rho=1/15$ and $\delta=0.092$. Theorem~\ref{th:selection} gives
+exactly three changes of selection. Already the explicit tests
+\eqref{eq:testL}--\eqref{eq:testP} give the outer brackets in
+Table~\ref{tab:ranges} by rational substitution. The refined
+brackets use the polynomial tests of Appendix~\ref{sec:polynomial}.
+
+\begin{table}[ht]
+\centering
+\caption{Open intervals containing the three transitions
+in~\eqref{eq:sample}. The profile tests have strict margins at both
+endpoints, including on the side of linear determinacy.}\label{tab:ranges}
+\begin{tabular}{@{}clll@{}}
+\toprule
+Rate & Change & Explicit tests & Polynomial tests\\
+\midrule
+$p_1$ & $\LL\to\PP$ & $(0.04662,0.10518)$ & $(0.0607510070,0.0607510071)$\\
+$p_2$ & $\PP\to\LL$ & $(0.68355,0.68513)$ & $(0.68421217557,0.68421217558)$\\
+$p_b$ & $\LL\to\PP$ & $(0.69743,0.69747)$ & $(0.69745347909,0.69745347910)$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The normalized speed can rise sharply while the physical speed
+decreases. For example, the polynomial tests bound $s_*=c_*/\sqrt r$
+within $10^{-8}$ of the values in Table~\ref{tab:speeds}. At
+$p=p_0$ the matched speed satisfies
+\[
+ 0.001544268489339<c_0<0.001544268489341 .
+\]
+The stationary and saddle-node rates satisfy
+\begin{equation}\label{eq:sampleM}
+ \begin{gathered}
+ p_-<\pM<p_-+10^{-30},\qquad
+ p_-=0.698632298174218858601615935770,\\
+ 0.698640956943275<\pN<0.698640956943276 .
+ \end{gathered}
+\end{equation}
+Thus $\TM$ is approximately $0.893045$ and $L_b/L_M$ approximately
+$15.305$. The last pushed interval therefore exceeds fifteen times the
+distance from zero growth to reversal in this example.
+
+\begin{table}[ht]
+\centering
+\caption{Selected speeds in the pushed ranges of~\eqref{eq:sample}.
+The middle column gives centers of enclosures of radius $10^{-8}$.
+The last column bounds the unscaled speed with outward rounding.}
+\label{tab:speeds}
+\begin{tabular}{@{}rrl@{}}
+\toprule
+$p$ & $s_*$, center & Interval for $c_*$\\
+\midrule
+$0.08$ & $2.028024071$ & $(0.5333325918,0.5333325972)$\\
+$0.325$ & $2.370790864$ & $(0.2505614877,0.2505614899)$\\
+$0.68$ & $2.000701600$ & $(0.0328263854,0.0328263858)$\\
+$0.698$ & $2.006957571$ & $(0.0056466048,0.0056466050)$\\
+$0.69855$ & $4.473456351$ & $(0.0016812397,0.0016812398)$\\
+$0.698559$ & $13.112269513$ & $(0.0015583375,0.0015583376)$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For~\eqref{eq:sampleM} use the recurrence in
+Appendix~\ref{sec:cert} with $s=\chi(0)=23/3540$,
+$\nu_0=4/25$ and $n=24$. We have $\eta_{24}<10^{-4}$ and
+$\varepsilon_{24}<3\cdot10^{-31}$ by~\eqref{eq:error}. At the two
+rational endpoints of the proposed interval, the scaled moments
+$10^{27}\mathcal M_{24}(f)$ are in $(1.5413,1.5415)$ and
+$(-5.6284,-5.6281)$, respectively. The values of $f$ from the
+quadratic formula lie in $(9/20,1/2)$. Thus
+Theorem~\ref{th:cert} proves the bracket. The moment signs can be
+checked in the quadratic field of the discriminant in~\eqref{eq:Q},
+or by interval arithmetic rounding outwards on a $10^{-94}$ grid.
+A separate direct comparison using profiles at speed zero gives
+the wider bracket $(0.698632298174218,0.698632298174219)$.
+
+\paragraph{Locating the merger.}
+Keeping $\sigma=1/4$ and $h=0.01$, now vary $a$ through
+\eqref{eq:invert}. Put
+\[
+ \delta_{\rm lo}=0.1351408196836393267172732,\qquad
+ y_m=0.382514714091985,\qquad d_m=10^{-12}.
+\]
+At $\delta_{\rm lo}$ the polynomial tests at $y_m-d_m,y_m,y_m+d_m$
+give $\PP,\LL,\PP$, with strict sign margins in all three tests.
+The central upper solution persists as $\delta$ increases slightly
+at fixed $y_m$. Thus $\HH(y_m,\delta_{\rm lo})<0$ by~\eqref{eq:H} and
+$\HH_\delta>0$. By convexity the entire nonpositive set lies between
+the outer two points. On that interval $\HH_{yy}<3$, so linear
+interpolation between the positive endpoint values gives
+$\HH>-3d_m^2/2$. Since $\HH_\delta>0.996$,
+\[
+ \delta_{\rm lo}<\dc<\delta_{\rm lo}+2\cdot10^{-24},\qquad
+ |y_{\rm c}-y_m|<10^{-12}.
+\]
+The second statement follows from $\HH(y_{\rm c},\delta_{\rm lo})<0$.
+The corresponding vaccination rate satisfies
+$0.69107016094184354<p_{\rm c}<0.69107016094190476$.
+
+\paragraph{The three length comparisons.}
+Keep $\sigma=1/4$ and $h=0.01$, as in the merger calculation.
+Theorem~\ref{th:globalspacing} and the first pair of profiles in
+Table~\ref{tab:ranges} give disjoint brackets
+\begin{equation}\label{eq:bracketglobal}
+ 2.61<\delta_0<2.63,\qquad 3.88<\delta_M<3.97,\qquad
+ 4.03<\delta_N<4.09 .
+\end{equation}
+Here is a verification with no additional profile coefficients.
+The upper endpoint of the refined $p_1$ bracket is of type $\PP$
+with $\alpha<0.773$, $m<1.291$. The lower endpoint is of type $\LL$
+with $\alpha>0.772$, $m>1.290$. Substitute the pairs below into~\eqref{eq:z} and~\eqref{eq:vpath}.
+The bounds on the left imply the last column by~\eqref{eq:orderTheta}
+and strict comparison with the corresponding endpoint of the bracket.
+\[
+\begin{array}{c|ccc|c}
+ &(\delta,z)\text{ for } Z_0 &(\delta,z)\text{ for } Z_M
+ &(\delta,z)\text{ for } Z_N&\text{conclusion}\\ \hline
+ \alpha>0.78,\ m>1.39 &(2.61,13.6242)&(3.88,12.47)&(4.03,12.36)&z<z_b\\
+ \alpha<0.60,\ m<1.29 &(2.63,13.8338)&(3.97,12.73)&(4.09,12.62)&z>z_b
+\end{array}
+\]
+For the first column $z=Z_0$. In the last column $Z_N<12.36$
+at $4.03$ and $Z_N>12.62$ at $4.09$, by squaring.
+For the middle column,~\eqref{eq:cub} gives $Z_M<12.47$ at
+$\delta=3.88$. At $\delta=3.97$ and $x=12.73/9$, the quadratic
+formula gives $F/E<0.465$ and $F/A<0.053$. Thus
+\eqref{eq:pos} holds, giving $Z_M>12.73$. The three brackets follow.
+
+\subsection{A crossing of the cubic ratio}
+Choose
+\[
+ \sigma=19/65,\qquad h/\sigma=78/125,\qquad
+ J_0=332514/133375 .
+\]
+Here $49/20<J_0<5/2$. For each $\delta$ choose $a$
+from~\eqref{eq:invert}, for instance with $\mu=\omega=a/2$ and
+$\gamma=\sigma+h-\mu$. The two values $\delta=0.001,0.004$
+give, respectively,
+\[
+ 8.32\cdot10^{-8}<\TM-8/9<8.34\cdot10^{-8},\qquad
+ -3.09\cdot10^{-7}<\TM-8/9<-3.08\cdot10^{-7}.
+\]
+For the unique crossing in Theorem~\ref{th:ratio}, rational
+interval evaluation gives
+\begin{equation}\label{eq:exampleX}
+ 0.002557123146876<\dx<0.002557123146877 .
+\end{equation}
+Indeed at $x=8T^2/9$ use $s=k\delta/[(29/20)C_0]$ and $n=14$
+in Theorem~\ref{th:cert}. At both endpoints
+$\varepsilon_{14}<1.3\cdot10^{-23}$. The test moments
+$\mathcal M_{14}(f_{\rm t})$ are respectively greater than
+$2.47\cdot10^{-20}$ and less than $-5.19\cdot10^{-20}$.
+Their signs locate the reversal on opposite sides of the test rate.
+Figure~\ref{fig:cross} uses the same recurrence with $n=12$.
+
+
+% ---- chart ----
+\begin{figure}[!htb]
+\centering
+\setlength{\unitlength}{1pt}
+\begin{picture}(405,198)%
+\small%
+\put(33,190){\makebox(0,0)[l]{$10^8(\Theta_M-8/9)$}}%
+\linethickness{0.3pt}%
+{\color{black!25}%
+\put(33,36.00){\line(1,0){352}}%
+\put(33,71.00){\line(1,0){352}}%
+\put(33,106.00){\line(1,0){352}}%
+\put(33,176.00){\line(1,0){352}}%
+}%
+\linethickness{0.5pt}%
+\put(33,29){\line(1,0){352}}%
+\put(33,29){\line(0,1){147}}%
+\put(33,141){\line(1,0){352}}%
+\put(29,36.00){\line(1,0){4}}\put(25,36.00){\makebox(0,0)[r]{$-30$}}%
+\put(29,71.00){\line(1,0){4}}\put(25,71.00){\makebox(0,0)[r]{$-20$}}%
+\put(29,106.00){\line(1,0){4}}\put(25,106.00){\makebox(0,0)[r]{$-10$}}%
+\put(29,141.00){\line(1,0){4}}\put(25,141.00){\makebox(0,0)[r]{$0$}}%
+\put(29,176.00){\line(1,0){4}}\put(25,176.00){\makebox(0,0)[r]{$10$}}%
+\put(33,25){\line(0,1){4}}\put(33,16){\makebox(0,0){$0$}}%
+\put(121,25){\line(0,1){4}}\put(121,16){\makebox(0,0){$1$}}%
+\put(209,25){\line(0,1){4}}\put(209,16){\makebox(0,0){$2$}}%
+\put(297,25){\line(0,1){4}}\put(297,16){\makebox(0,0){$3$}}%
+\put(385,25){\line(0,1){4}}\put(385,16){\makebox(0,0){$4$}}%
+\put(209,4){\makebox(0,0){$10^3\delta$}}%
+{\color{rust}%
+\multiput(258.027,29)(0,5){23}{\line(0,1){2}}%
+\put(251,65){\makebox(0,0)[r]{$10^3\delta_\times$}}%
+\put(251,51){\makebox(0,0)[r]{$\simeq 2.5571$}}%
+}%
+{\color{navy}%
+\put(41.800,145.600){\circle*{3.5}}%
+\put(50.600,149.825){\circle*{3.5}}%
+\put(59.400,153.676){\circle*{3.5}}%
+\put(68.200,157.153){\circle*{3.5}}%
+\put(77.000,160.255){\circle*{3.5}}%
+\put(85.800,162.982){\circle*{3.5}}%
+\put(94.600,165.336){\circle*{3.5}}%
+\put(103.400,167.315){\circle*{3.5}}%
+\put(112.200,168.919){\circle*{3.5}}%
+\put(121.000,170.149){\circle*{3.5}}%
+\put(129.800,171.005){\circle*{3.5}}%
+\put(138.600,171.486){\circle*{3.5}}%
+\put(147.400,171.593){\circle*{3.5}}%
+\put(156.200,171.325){\circle*{3.5}}%
+\put(165.000,170.683){\circle*{3.5}}%
+\put(173.800,169.667){\circle*{3.5}}%
+\put(182.600,168.276){\circle*{3.5}}%
+\put(191.400,166.511){\circle*{3.5}}%
+\put(200.200,164.372){\circle*{3.5}}%
+\put(209.000,161.858){\circle*{3.5}}%
+\put(217.800,158.970){\circle*{3.5}}%
+\put(226.600,155.707){\circle*{3.5}}%
+\put(235.400,152.070){\circle*{3.5}}%
+\put(244.200,148.059){\circle*{3.5}}%
+\put(253.000,143.673){\circle*{3.5}}%
+\put(261.800,138.913){\circle*{3.5}}%
+\put(270.600,133.779){\circle*{3.5}}%
+\put(279.400,128.270){\circle*{3.5}}%
+\put(288.200,122.387){\circle*{3.5}}%
+\put(297.000,116.129){\circle*{3.5}}%
+\put(305.800,109.498){\circle*{3.5}}%
+\put(314.600,102.491){\circle*{3.5}}%
+\put(323.400,95.111){\circle*{3.5}}%
+\put(332.200,87.356){\circle*{3.5}}%
+\put(341.000,79.227){\circle*{3.5}}%
+\put(349.800,70.723){\circle*{3.5}}%
+\put(358.600,61.845){\circle*{3.5}}%
+\put(367.400,52.593){\circle*{3.5}}%
+\put(376.200,42.966){\circle*{3.5}}%
+\put(385.000,32.965){\circle*{3.5}}%
+}%
+\end{picture}%
+\caption{Reversal relative to the cubic ratio for $\sigma=19/65$ and
+$h/\sigma=78/125$. Each dot is the midpoint of an outward-rounded
+interval for $\Theta_M-8/9$ of width $10^{-16}$, much smaller than
+the marker. The dashed line marks the unique crossing. The axes
+are scaled separately.}
+\label{fig:cross}
+\end{figure}
+
+
+
+\paragraph{Independent numerical comparison.}
+For a separate check of the stationary calculation we fitted
+$\Theta$ directly in the two equations~\eqref{eq:uw} on a finite
+interval in the coordinate $t=\sqrt{-r}\,\xi$, using the integral
+of $U/E$ to fix translation. The endpoint values were set equal
+to the two equilibrium values. A collocation calculation on
+$[-L,L]$ for $L=20,28,40$ used tolerances $10^{-7},10^{-9},10^{-9}$,
+respectively. The 48 parameter choices in the companion data include
+the four points $\delta=0.001,0.0025,0.0026,0.004$ on the path
+above. The largest observed change in $\Theta$ from $L=28$ to $L=40$
+was below $2\cdot10^{-11}$. These finite-domain results are a
+consistency check. The enclosure~\eqref{eq:exampleX} follows from
+the moment inequalities.
+
+
+% ---- outlook ----
+\section{Discussion}\label{sec:outlook}
+The change of parameter in~\eqref{eq:vpath} separates the ordering
+of physical speeds from the ordering of the normalized selection
+threshold. The former gives a strictly decreasing speed. The latter
+allows a single vaccination path to enter, leave and re-enter the
+pushed regime. Formula~\eqref{eq:localspeed} explains why the
+coalescence of two transitions is difficult to detect by computing
+speeds alone. A displacement of order $\varepsilon$ from the tangency
+produces a speed difference of order $\varepsilon^4$.
+
+On the bistable side, the weighted area identity determines the sign
+of the correction to a scalar reduction. Its sign alone does not
+determine the position relative to $8/9$, because the change from
+root ratio to vaccination rate also contributes. The local cutoffs
+in Theorem~\ref{th:local} quantify the effect of this change of
+variables on both sides of $p_0$. Theorem~\ref{th:globalspacing}
+shows that the local ordering can change substantially even on
+paths with a single transition. Its proof uses a common dilation
+of the two stationary components to compare rates on different paths.
+
+Two questions remain. Does any path outside~\eqref{eq:small} exhibit
+more than three changes of selection? Can the uniqueness range for
+the crossing of $8/9$ be extended below $J_0=49/20$?
+The comparison and reduction here use the one-dimensional setting,
+constant coefficients and equal diffusion. Unequal diffusion in
+\eqref{eq:siv} generally prevents the reduction to a plane of unit
+total density. The present results also leave open stability under
+general perturbations of the wave profiles.
+
+\clearpage
+\appendix
+
+% ---- certificates ----
+\section{Enclosures from a polynomial recurrence}\label{sec:cert}
+We derive the stationary expansion used in~\eqref{eq:fmexp} and
+the finite error bounds used in Section~\ref{sec:examples}.
+The scheme starts from the existence and uniqueness of the standing
+wave and estimates its parameter. It does not require solving a
+boundary value problem.
+
+\subsection{A residual estimate}
+Use the normalized stationary variables~\eqref{eq:units}--\eqref{eq:unit}
+at $p=\pM$. For any $P\in C^2[0,1]$ define
+\begin{align*}
+ \mathcal E(P)&=q_f-(1+\chi y)P+\beta\TT(P,P),\\
+ \eta(P)&=\beta(\norm{y^2P''}+\norm{yP'}).
+\end{align*}
+If $\eta(P)<1$, then
+\begin{equation}\label{eq:res}
+ \left|2\int_0^1 yP(y)\dd y\right|
+ \le\norm{J-P}\le\frac{\norm{\mathcal E(P)}}{1-\eta(P)} .
+\end{equation}
+In fact set $Z=J-P$ along the true $y(t)$. The chain rule gives
+\[
+ [-\beta\partial_t^2+1+\chi y]Z
+   =\mathcal E(P)+\beta\{\op{Z}P''-yZP'\}.
+\]
+The zeroth order coefficient is at least one, so the maximum
+principle bounds $\norm{Z}$ by the norm of the right side. At the
+two ends the same bound follows by passing to the limit since
+$y_t,y_{tt},J_{tt}\to0$. Absorb the last two terms using
+$|\op{Z}|\le y^2\norm{Z}$. The first inequality in~\eqref{eq:res}
+is the integral constraint in~\eqref{eq:unit}.
+
+For variable $f$ define polynomials in $y$ by
+\begin{equation}\label{eq:rec}
+ \begin{aligned}
+ P_0&=q_f,\qquad
+ P_j=-yP_{j-1}+\nu_0\!\!\sum_{i+l=j-2}\!\!\TT(P_i,P_l)
+      \quad (j\ge1),\\
+ P^{[n]}&=\sum_{j=0}^n\chi^j P_j,\qquad
+ \mathcal M_n(f)=2\int_0^1 yP^{[n]}(y)\dd y .
+ \end{aligned}
+\end{equation}
+The indices in all sums are nonnegative and empty sums vanish.
+The monomial rule
+$\TT(y^a,y^b)=-b(a+2b)y^{a+b}/(a+2)$ shows that
+$\deg P_j\le j+2$. All powers through $\chi^n$ cancel in
+$\mathcal E(P^{[n]})$. For fixed $n$ this gives
+$\mathcal M_n(\fM)=O(\chi_M^{n+1})$ as $\chi_M\to0$ by~\eqref{eq:res},
+uniformly for $0<\nu_0\le1/4$ and $0\le f\le1/2$ in the bounds for
+the coefficients. The first three moments $2\int_0^1yP_j\dd y$ are
+\[
+ \frac16-\frac f3,\qquad \frac f6-\frac1{10},\qquad
+ \frac{5f^2\nu_0-18f\nu_0-3f+7\nu_0+2}{30}.
+\]
+The leading derivative in $f$ is $-1/3$, so substituting successive
+powers of $\chi_M$ gives the first formula of~\eqref{eq:fmexp}
+with the stated error. Setting the formal parameter $\nu_0$ to zero
+in the recurrence gives the geometric expansion of
+$q_f/(1+\chi y)$. Its integral condition is $f=g(\chi)$, giving the
+second formula of~\eqref{eq:fmexp}.
+
+\subsection{Uniform bounds at finite order}
+Fix $f_0=9/20$ and let $s$ here denote an upper bound satisfying
+$\chi(f_0)\le s\le1/40$. We have $f_0<\fM<1/2$.
+Indeed the left side of~\eqref{eq:pos} at $f_0$ is bounded by
+$2f_0+f_0s+13(f_0s)^2/48<1$, so that rate lies below $\pM$.
+Also $\chi(f)\le s$ for $f\in[f_0,1/2]$. For $R\ge15$ and
+$0<\delta\le1/6$ one can even use
+$\chi(0)=k(1+h/\sigma)\delta/(R-\delta)<1/40$.
+
+Let $|P|_1$ denote the sum of the absolute values of the coefficients
+in the monomial basis. Define nonnegative majorants
+\begin{equation}\label{eq:major}
+ b_0=3,\qquad
+ b_j=b_{j-1}+\nu_0\sum_{i+l=j-2}(l+2)^2 b_i b_l,\qquad
+ t_j=b_j s^j .
+\end{equation}
+Since $\op{\cdot}$ has coefficient norm at most one and the combined
+derivative cost for $P_l$ is at most $(l+2)^2$, induction gives
+$|P_j|_1\le b_j$ and $|\partial_fP_j|_1\le(j+1)b_j$. The derivative
+bound uses $|\partial_fP_0|_1=2$ and $(i+1)+(l+1)=j$ in the sum.
+Set
+\begin{equation}\label{eq:error}
+ \begin{aligned}
+ \eta_n&=\nu_0s^2\sum_{j=0}^n(j+2)^2t_j,\qquad
+ R_n=s t_n+\nu_0s^2
+   \sum_{\substack{0\le i,l\le n\\ i+l\ge n-1}}(l+2)^2t_i t_l,\\
+ \varepsilon_n&=R_n/(1-\eta_n)\qquad(\eta_n<1).
+ \end{aligned}
+\end{equation}
+The residual after cancellation has norm at most $R_n$ and
+$\eta(P^{[n]})\le\eta_n$. In particular
+$|\mathcal M_n(\fM)|\le\varepsilon_n$ whenever $\eta_n<1$.
+
+\begin{theorem}\label{th:cert}
+For $\chi(f_0)\le s\le1/40$ and integers $10\le n\le1/(4s)$,
+$\eta_n<1$, $\mathcal M_n'(f)<-1/5$ on $[f_0,1/2]$ and
+\[
+ I_n=\{p(f):f_0\le f\le1/2,\ |\mathcal M_n(f)|\le\varepsilon_n\}
+\]
+is a closed interval containing $\pM$, with
+\begin{equation}\label{eq:expo}
+ \frac{|I_n|}{\pN-p_0}\le10\varepsilon_n
+       \le50(2s)^n n!\le50(11/40)^n .
+\end{equation}
+\end{theorem}
+\begin{proof}
+First $b_j\le3\cdot2^j j!$. For $j=0,1$ this is direct. Insert
+the bounds for lower indices in~\eqref{eq:major} and divide by
+$3\cdot2^j j!$. The resulting upper bound is
+\[
+ \frac1{2j}+\frac3{16}\frac{j}{j-1}
+                  \sum_{i=0}^{j-2}\binom{j-2}{i}^{-1}.
+\]
+For $j=2,3$ the sum is $1,2$, respectively. For $j\ge4$ it is
+at most three since interior binomial coefficients are at least
+$j-2$. In each case the bound is less than one.
+
+By~\eqref{eq:xprime}, on the specified interval,
+\[
+ -\frac{\chi'}\chi=-\frac{e_1'}{e_1}+\frac{x'}{C_0+x}
+ \le\frac{10}{9}+\frac{11s}{18}<2,\qquad
+ 0<\frac{\dd\Theta}{\dd f}\le\frac{1-f}{f(1+f)}<1 .
+\]
+We used $e_1/(C_0+x)=\chi/k$ and $x\le T^2$. The derivative of
+$\chi(f/6-1/10)$ is bounded in modulus by $11s/30$.
+Each term with $j\ge2$ has derivative bounded by $(3j+1)t_j$.
+Use $b_2\le12$ and $t_j\le144s^3 2^{3-j}$ for $3\le j\le n$,
+since $2sj\le1/2$. This yields
+\[
+ |\mathcal M_n'+1/3|\le11s/30+84s^2+3744s^3<2/15.
+\]
+Hence the inverse image of $[-\varepsilon_n,\varepsilon_n]$ has
+length at most $10\varepsilon_n$ in $f$, and the same bound
+holds in the $\Theta$ coordinate.
+
+It remains to estimate the residual. Put $a_j=3(2s)^j j!$.
+Then $t_j\le a_j\le3/2^j$, and
+$\eta_n\le(3s^2/4)\sum_{j\ge0}(j+2)^2/2^j=(33/2)s^2<1$.
+Each index pair in the sum for $R_n$ dominates at least one pair
+with $i+l=n-1$ coordinatewise. Each increment of an index reduces
+$a_i a_l$ by at least a factor two within the prescribed range.
+Summing the resulting geometric series with possible repetitions,
+\[
+ \sum_{\substack{0\le i,l\le n\\ i+l\ge n-1}}t_i t_l
+ \le4\sum_{i+l=n-1}a_i a_l\le108(2s)^{n-1}(n-1)! .
+\]
+Consequently
+\[
+ R_n\le\left[3s+\frac{27}{2}s\,\frac{(n+2)^2}{n}\right](2s)^n n!.
+\]
+The bracket is at most $3/40+(27/8)(6/5)^2$.
+After division by $1-\eta_n$ the coefficient is less than five.
+Finally $n!\le((n+1)/2)^n$ by the arithmetic-geometric mean
+inequality, giving~\eqref{eq:expo}.
+\end{proof}
+
+The order restriction matters. At $n=\lfloor1/(4s)\rfloor$ the
+relative width is at most
+$(2000/11)\exp[-\log(40/11)/(4s)]$ as $s$ decreases.
+For a particular finite computation one may use~\eqref{eq:error}
+directly. A test value of $\mathcal M_n$ greater than
+$\varepsilon_n$ lies below $\pM$ in the rate coordinate, while a
+value less than $-\varepsilon_n$ lies above it.
+
+
+% ---- polychecks ----
+\section{Direct polynomial tests for the sample fronts}\label{sec:polynomial}
+The numerical brackets for the monostable speeds and transitions in
+Section~\ref{sec:examples} use explicit comparison functions.
+We describe the tests so that a numerical approximation is needed
+only to propose coefficients. The signs are checked with rational
+arithmetic over the whole profile. The proofs of
+Theorems~\ref{th:selection}--\ref{th:globalspacing} do not use these
+coefficient files.
+
+\subsection{A residual formula}
+Use $0<X<1$, $y=X^e$ with positive integer $e$, and
+$\mathcal D=y\partial_y=(X/e)\partial_X$. At fixed $H>0$ let
+$Q_2,Z$ be polynomials in $X$, and put
+\[
+ u=Hy,\qquad w=y(H+Z),\qquad y'=-yP,\qquad P=(1-y)Q_2,\qquad
+ J=H+Z+\mathcal D Z .
+\]
+The inequalities $Q_2,J>0$ on $[0,1]$ give a decreasing profile
+with $y$ running from one to zero. Its right decay exponent is
+$Q_2(0)$, since $P=Q_2(0)+O(y^{1/e})$. The residuals of
+\eqref{eq:norm} divided by $Hy$ and $y$, respectively, are
+\begin{equation}\label{eq:poly}
+ \begin{aligned}
+ r_1&=P(P+\mathcal D P-s)+1+yZ,\qquad r_2=B+Jr_1,\\
+ B&=-J(1+yZ)+P^2\mathcal D J
+      +m(1+\alpha)H-(\alpha+\sigma Hy)(H+Z).
+ \end{aligned}
+\end{equation}
+For $s>2$ a negative pair gives an upper bound and a positive pair
+with $Q_2(0)>\lam_+(s)$ gives a lower bound by
+Lemma~\ref{lem:slide}. For the latter, positivity at $y=1$ implies
+$W_0=H+Z(1)>H-1$ and
+$W_0<m(1+\alpha)H/(\alpha+\sigma H)$, whence $H<K$ and
+$W_0<K-1$. Strict polynomial bounds on the closed interval persist
+under a small change in speed.
+
+At $s=2$ choose $Q_2=1+y\varphi(X)$. Writing
+$L=-1+(1-y)\varphi$ we have $P=1+yL$ and
+\[
+ r_1=yT_2,\qquad T_2=yL^2+P(L+\mathcal D L)+Z .
+\]
+If $T_2,B$ are both strictly negative on $[0,1]$ we have an upper
+solution and hence $\LL$. If both are strictly positive, replace
+$P$ in the profile by $\lambda P$ with $\lambda>1$ close to one.
+Then $r_1=(\lambda-1)^2+yT_{2,\lambda}$, where
+$T_{2,\lambda}\to T_2$ uniformly by the polynomial identity.
+The second residual stays positive as well. The fast tail now
+allows Lemma~\ref{lem:slide} at speed two, proving $\PP$.
+Both tests persist for nearby physical rates. This perturbation is
+needed because the unmodified exponent one is a double spatial root.
+
+\subsection{At and beyond zero growth}
+For the physical equations use $e=1$, $k_0=0.0016$, $d=k_0^2$,
+$U=Hy$, $W=y(H+dZ)$ and $y'=-k_0y(1-y)Q_2(y)$.
+Test the residuals in~\eqref{eq:uw} after dividing by $y$.
+Positivity or negativity is required also at the continued values
+at $y=0$. The left plateau is checked explicitly against the upper
+equilibrium by evaluating $Q$ of~\eqref{eq:Q} at $H$ and
+$W(1)+r$ on the decreasing side of the quadratic. At $p=p_0$ a
+positive pair with $k_0Q_2(0)>c>0$ gives a strict lower bound on
+$c_0$ by sliding as in Proposition~\ref{prop:join}. For an upper
+bound the negative signs persist at a slightly smaller speed and
+at $p<p_0$ sufficiently near $p_0$, so we use~\eqref{eq:join}.
+In the bistable interval use $c=0$ and the comparison at stable
+ends. A positive pair below the upper equilibrium implies
+$c_{\rm b}>0$, and a negative pair above it implies $c_{\rm b}<0$.
+For the latter comparison the upper profile may exceed the
+rectangle on the left, where the plateau gap is strict. Near zero
+Lemma~\ref{lem:end} applies, and at contact the cross derivative
+has the sign dictated by the touching component.
+
+\subsection{Checking signs}
+The accompanying data express each polynomial in shifted Chebyshev
+polynomials $T_j(2X-1)$ with integer coefficients and a common
+positive denominator. The first check uses
+$a_0-\sum_{j\ge1}|a_j|$ as a lower bound for
+$\sum a_jT_j(2X-1)$. A second implementation converts to ordinary
+powers, differentiates the two profiles directly and removes the
+known powers of $X$ at zero. For a resulting degree-$n$ polynomial
+$\sum a_jX^j$, its Bernstein coefficients on $[0,1]$ are
+\[
+ b_i=\sum_{j=0}^i a_j\binom{i}{j}\big/\binom{n}{j}.
+\]
+Positive coefficients prove positivity. If needed, subdivide at
+the midpoint by repeated averaging and repeat on both children.
+These are finite tests for the supplied rational polynomials.
+No assertion about the differential equations is inferred from
+sampled residuals.
+
+
+
+% ---- refs ----
+\clearpage
+\pdfbookmark[1]{Computations and use of generative AI}{ai-use}
+\section*{Computations and use of generative AI}
+The companion materials contain the rational coefficients for the
+profile tests, scripts for the interval and symbolic calculations,
+and the finite-domain data. The main theorems are proved analytically.
+
+The results of this paper were obtained with the help of a large language
+model. ChatGPT 6.3 Astra (OpenAI) was used in the preparation of the
+manuscript. Codex (OpenAI) proposed mathematical results, developed the
+proofs of the speed-selection and front-reversal results, searched the
+literature, wrote and ran the verification code, and drafted and revised
+the manuscript. The author has checked all proofs in this paper and takes
+full responsibility for its content.
+
+\pdfbookmark[1]{References}{bibliography}
+\begingroup
+\small
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{AHS}
+M.~Avery, M.~Holzer and A.~Scheel,
+Pushed-to-pulled front transitions: continuation, speed scalings,
+and hidden monotonicity, \arxiv{2206.09989}. Published in
+\emph{Journal of Nonlinear Science} \textbf{33} (2023), article 102.
+\doi{10.1007/s00332-023-09957-3}.
+
+\bibitem{FZ}
+J.~Fang and X.-Q.~Zhao,
+Bistable traveling waves for monotone semiflows with applications,
+\emph{Journal of the European Mathematical Society}
+\textbf{17} (2015), 2243--2288. \doi{10.4171/JEMS/556}.
+
+\bibitem{HS}
+D.~Herman and N.~M.~Shnerb,
+Front propagation and effect of memory in stochastic desertification
+models with an absorbing state,
+\emph{Journal of Statistical Mechanics: Theory and Experiment}
+\textbf{2017} (2017), 083404.
+\doi{10.1088/1742-5468/aa82c5}.
+
+\bibitem{KS}
+E.~Khain and R.~Sukumar,
+Spatial spread of infection: transitions between pulled and pushed fronts,
+preprint (2026), \arxiv{2607.23728}.
+
+\bibitem{KVH}
+C.~M.~Kribs-Zaleta and J.~X.~Velasco-Hern\'andez,
+A simple vaccination model with multiple endemic states,
+\emph{Mathematical Biosciences} \textbf{164} (2000), 183--201.
+\doi{10.1016/S0025-5564(00)00003-1}.
+
+\bibitem{LWL}
+B.~Li, H.~F.~Weinberger and M.~A.~Lewis,
+Spreading speeds as slowest wave speeds for cooperative systems,
+\emph{Mathematical Biosciences} \textbf{196} (2005), 82--98.
+\doi{10.1016/j.mbs.2005.03.008}.
+
+\bibitem{MXZ}
+S.~Ma, D.~Xiao and M.~Zhou,
+Sharp thresholds for linear determinacy and zero wave speed in
+Lotka--Volterra competition-diffusion systems,
+preprint (2026), \arxiv{2610.16748}.
+
+\bibitem{RH}
+J.~Ren and Y.~Hou,
+Traveling waves for two SIV models,
+\emph{Journal of Shanghai Normal University (Natural Sciences)}
+\textbf{44} (2015), no.~3, 304--313.
+
+\bibitem{Sand}
+B.~Sandstede,
+Stability of travelling waves,
+\emph{Handbook of Dynamical Systems}, vol.~2, Elsevier,
+2002, pp.~983--1055. \doi{10.1016/S1874-575X(02)80039-X}.
+
+\bibitem{TW}
+J.-C.~Tsai and Y.-Y.~Weng,
+Propagation direction of traveling waves for a class of bistable
+epidemic models, \emph{Journal of Mathematical Biology}
+\textbf{81} (2020), 1465--1493.
+\doi{10.1007/s00285-020-01546-2}.
+
+\bibitem{WWL}
+Y.~Wang, X.~Wang and G.~Lin,
+Speed selection of traveling waves to an epidemic model,
+\emph{International Journal of Biomathematics} \textbf{16}
+(2023), no.~4, 2250098. \doi{10.1142/S179352452250098X}.
+
+\bibitem{WangXu}
+Z.~Wang and R.~Xu,
+Traveling waves of an epidemic model with vaccination,
+\emph{International Journal of Biomathematics} \textbf{6}
+(2013), no.~5, 1350033. \doi{10.1142/S1793524513500332}.
+
+\bibitem{WXZ}
+C.~Wu, D.~Xiao and M.~Zhou,
+Complete classification of traveling waves and resolution of linear
+conjecture in monostable systems,
+preprint (2024, revised 2025), \arxiv{2409.12463}.
+\end{thebibliography}
+\endgroup
+
+\end{document}
