@@ -4,6 +4,8 @@ Junyou Zhao · School of Mathematical Sciences, Nankai University
 
 [Read the paper](SIS-travelling-fronts.pdf) · [LaTeX source](main.tex) · [Computational checks](verification/README.md)
 
+Preprint DOI: https://doi.org/10.5281/zenodo.25888746
+
 The paper studies how increasing the vaccination rate can slow a traveling front while changing its speed selection mechanism three times. It also relates the last transition to front reversal and the saddle-node threshold.
 
 ## Reproduce the calculations
